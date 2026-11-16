@@ -4,5 +4,5 @@ contact_links:
     url: https://resume.afeiii.com/privacy
     about: 查看本站数据说明；账号或私人问题请联系 support@afeiii.com。
   - name: 私下报告安全问题
-    url: https://github.com/bigzhihui/reactive-resume/blob/brand/thirteen-month-v6/SECURITY.md
+    url: https://github.com/bigzhihui/afeiii-resume/blob/brand/thirteen-month-v6/SECURITY.md
     about: 安全问题请邮件联系 support@afeiii.com，避免公开敏感信息。

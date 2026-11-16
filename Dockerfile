@@ -50,7 +50,7 @@ LABEL org.opencontainers.image.description="A free and open-source resume builde
 LABEL org.opencontainers.image.vendor="Amruth Pillai"
 LABEL org.opencontainers.image.url="https://resume.afeiii.com"
 LABEL org.opencontainers.image.documentation="https://docs.rxresu.me"
-LABEL org.opencontainers.image.source="https://github.com/bigzhihui/reactive-resume"
+LABEL org.opencontainers.image.source="https://github.com/bigzhihui/afeiii-resume"
 
 ENV NODE_ENV="production" \
     PORT=3000 \

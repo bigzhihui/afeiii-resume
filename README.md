@@ -12,7 +12,7 @@
 
 本项目基于 [Reactive Resume](https://github.com/reactive-resume/reactive-resume) **v6.0.3** 进行中文品牌与站点定制，保留原作者署名和 MIT 许可证。
 
-仓库默认分支为 [`brand/thirteen-month-v6`](https://github.com/bigzhihui/reactive-resume/tree/brand/thirteen-month-v6)，日常定制修改在该分支完成。
+仓库默认分支为 [`brand/thirteen-month-v6`](https://github.com/bigzhihui/afeiii-resume/tree/brand/thirteen-month-v6)，日常定制修改在该分支完成。
 
 ![十三月简历中文首页，包含源码入口和简历预览](docs/images/thirteen-month-resume/homepage.png)
 
@@ -53,7 +53,7 @@
 环境要求：**Node.js 24、pnpm 12.11.2、Docker 与 Docker Compose**。
 
 ```sh
-git clone --branch brand/thirteen-month-v6 https://github.com/bigzhihui/reactive-resume.git
+git clone --branch brand/thirteen-month-v6 https://github.com/bigzhihui/afeiii-resume.git
 cd reactive-resume
 
 npm install --global pnpm@12.11.2
@@ -125,7 +125,7 @@ React 19、TanStack Router、Vite、TypeScript、Hono、Node.js 24、pnpm、Turb
 
 ## 反馈与交流
 
-发现本站问题或有功能建议，欢迎提交 [Issue](https://github.com/bigzhihui/reactive-resume/issues)，也可通过 [support@afeiii.com](mailto:support@afeiii.com) 联系。
+发现本站问题或有功能建议，欢迎提交 [Issue](https://github.com/bigzhihui/afeiii-resume/issues)，也可通过 [support@afeiii.com](mailto:support@afeiii.com) 联系。
 
 反馈时请提供页面、版本、浏览器和复现步骤，并移除个人简历内容、密码、邮件操作链接与 API Key。安全问题请通过邮箱私下反馈，详见[安全联系说明](SECURITY.md)。
 
