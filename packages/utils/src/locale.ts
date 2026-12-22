@@ -69,8 +69,7 @@ export function isLocale(value: unknown): value is Locale {
 
 /**
  * A page's address in a locale: the `locale` search parameter picks the language, and the default locale's address
- * is the plain one. The server and the app both read the parameter, so each language has a URL search engines can
- * index.
+ * is the plain one. The server and the app both read the parameter, so shared links can select a language.
  */
 export function localizedUrl(pageUrl: string, locale?: Locale) {
 	const url = new URL(pageUrl);
@@ -79,15 +78,13 @@ export function localizedUrl(pageUrl: string, locale?: Locale) {
 	return url.href;
 }
 
-// Lingui's pseudo-locale (lingui.config.ts): accented, stretched English for testing layouts, not a translation.
-const pseudoLocale: Locale = "zu-ZA";
-
-/** hreflang alternates for a page: every real locale plus x-default. "sr-SP" isn't a valid region, so it's "sr". */
+// UI translations remain available, but only the plain Chinese URLs are advertised.
 export function getLocaleAlternates(pageUrl: string) {
-	const alternates = localeSchema.options
-		.filter((locale) => locale !== pseudoLocale)
-		.map((locale) => ({ hreflang: locale === "sr-SP" ? "sr" : locale, href: localizedUrl(pageUrl, locale) }));
-	return [...alternates, { hreflang: "x-default", href: localizedUrl(pageUrl) }];
+	return [defaultLocale, "x-default"].map((hreflang) => ({ hreflang, href: localizedUrl(pageUrl) }));
+}
+
+export function shouldNoindexLocale(locale: unknown) {
+	return typeof locale === "string" && isLocale(locale) && locale !== defaultLocale;
 }
 
 // A writing system that needs a dedicated fallback font in the PDF renderer,

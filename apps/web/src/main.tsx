@@ -11,14 +11,20 @@ followReducedMotion();
 
 const router = await getRouter();
 
-// The router owns the title, description and robots tags from here on (see libs/seo.ts), so the copies in the served
-// HTML go; everything else the server wrote into <head> (canonical, hreflang, social cards, structured data) stays.
-document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"]').forEach((element) => {
-	element.remove();
-});
-
 // The server may send the homepage prerendered into #app. React replaces it on its first render, so that render waits
 // for the route to load; otherwise the prerendered page would give way to a loading screen before coming back.
 if (rootElement.hasChildNodes()) await router.load();
+
+// Only marketing pages have this site graph. Leave public resume cards and root shells alone.
+if (document.head.querySelector('script[type="application/ld+json"]')) {
+	document.head
+		.querySelectorAll(
+			'link[rel="canonical"],link[hreflang],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]',
+		)
+		.forEach((element) => element.remove());
+}
+document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"]').forEach((element) => {
+	element.remove();
+});
 
 ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);

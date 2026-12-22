@@ -32,6 +32,60 @@ vi.mock("@reactive-resume/env/server", () => ({
 const { handleWebApp } = await import("./web");
 
 describe("web app fallback classification", () => {
+	it("lists only local Chinese pages in robots and sitemap", async () => {
+		const { handleRobots, handleSitemap } = await import("./seo");
+		const robots = await handleRobots().text();
+		expect(robots.match(/^Sitemap: .*$/gm)).toEqual(["Sitemap: https://rxresu.me/sitemap.xml"]);
+		const xml = await handleSitemap().text();
+		expect(Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])).toEqual([
+			"https://rxresu.me/",
+			"https://rxresu.me/ats-checker",
+			"https://rxresu.me/privacy",
+		]);
+		expect(xml).not.toContain("locale=");
+		expect(xml.match(/hreflang="zh-CN"/g)).toHaveLength(3);
+		mocks.env.ROOT_RESUME_ID = "private";
+		expect(await handleSitemap().text()).not.toContain("<loc>https://rxresu.me/</loc>");
+	});
+
+	it.each(["/", "/privacy", "/ats-checker"])("keeps metadata consistent for %s", async (path) => {
+		vi.mocked(fs.readFile).mockResolvedValue(
+			'<html><head><title>测试 &amp; 标题</title><meta name="description" content="简介 &lt;/script&gt;"></head></html>',
+		);
+		for (const locale of ["", "zh-CN", "en-US", "zu-ZA", "zh-TW", "invalid"]) {
+			const excluded = ["en-US", "zu-ZA", "zh-TW"].includes(locale);
+			const canonical = "https://rxresu.me" + path + (excluded ? "?locale=" + locale : "");
+			for (const method of ["GET", "HEAD"]) {
+				const response = await handleWebApp(
+					new Request("https://example.com" + path + "?utm_source=test" + (locale ? "&locale=" + locale : ""), {
+						method,
+					}),
+				);
+				expect(response.status).toBe(200);
+				expect(response.headers.get("X-Robots-Tag")).toBe(excluded ? "noindex, follow" : null);
+				expect(response.headers.get("Vary")).toBe("Cookie");
+				const html = await response.text();
+				if (method === "HEAD") {
+					expect(html).toBe("");
+					continue;
+				}
+				expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+				expect(html).toContain(`rel="canonical" href="${canonical}"`);
+				expect(html).toContain(`property="og:url" content="${canonical}"`);
+				expect(html.includes('name="robots" content="noindex, follow"')).toBe(excluded);
+				expect(html.match(/hreflang=/g) ?? []).toHaveLength(excluded ? 0 : 2);
+				const data = JSON.parse(html.split('<script type="application/ld+json">')[1]?.split("</script>")[0] ?? "");
+				expect(data["@graph"].at(-1)).toMatchObject({
+					url: canonical,
+					inLanguage: excluded ? locale : "zh-CN",
+					name: "测试 & 标题",
+					description: "简介 </script>",
+					"@type": path === "/privacy" ? "WebPage" : "WebApplication",
+				});
+			}
+		}
+	});
+
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mocks.env.ROOT_RESUME_ID = undefined;
@@ -70,7 +124,7 @@ describe("web app fallback classification", () => {
 		expect(await dashboardResponse.text()).not.toContain('rel="canonical"');
 	});
 
-	it("serves the homepage prerendered in the requested or saved locale, with hreflang alternates", async () => {
+	it("serves the homepage prerendered in the requested or saved locale, without advertising excluded locales", async () => {
 		vi.mocked(fs.readFile).mockImplementation((path) => {
 			const locale = String(path).match(/dist-prerender\/home\/(.+)\.html$/)?.[1];
 			return Promise.resolve(`<html><head></head><body><div id="app">${locale ?? "shell"}</div></body></html>`);
@@ -80,7 +134,7 @@ describe("web app fallback classification", () => {
 		const html = await german.text();
 		expect(html).toContain('<div id="app">de-DE</div>');
 		expect(html).toContain('<link rel="canonical" href="https://rxresu.me/?locale=de-DE">');
-		expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://rxresu.me/">');
+		expect(html).not.toContain("hreflang=");
 		expect(german.headers.get("Vary")).toBe("Cookie");
 
 		const saved = new Request("https://example.com/", { headers: { cookie: "theme=dark; locale=ar-SA" } });
@@ -125,7 +179,11 @@ describe("web app fallback classification", () => {
 	});
 
 	it("serves this site's privacy page with canonical metadata for GET and HEAD", async () => {
-		vi.mocked(fs.readFile).mockResolvedValue("<html><head><title>App</title></head><body></body></html>");
+		vi.mocked(fs.readFile)
+			.mockResolvedValueOnce(
+				'<html><head><title>App</title><meta name="description" content="App"></head><body></body></html>',
+			)
+			.mockRejectedValueOnce(new Error("Missing prerender"));
 		const response = await handleWebApp(new Request("https://example.com/privacy"));
 		expect(response.status).toBe(200);
 		const html = await response.text();
@@ -158,7 +216,7 @@ describe("web app fallback classification", () => {
 			`<link rel="canonical" href="https://rxresu.me/privacy${locale === "zh-CN" ? "" : `?locale=${locale}`}"`,
 		);
 		expect(response.headers.get("Vary")).toBe("Cookie");
-		expect(response.headers.get("X-Robots-Tag")).toBeNull();
+		expect(response.headers.get("X-Robots-Tag")).toBe(locale === "zh-CN" ? null : "noindex, follow");
 	});
 
 	it("keeps public resumes available for a user named privacy", async () => {
@@ -243,4 +301,13 @@ describe("configured root shell", () => {
 		expect(html).toContain('<meta name="robots" content="noindex, follow" data-root-resume-shell>');
 		expect(html).not.toMatch(/private-or-missing-id|attacker|evil|Marketing|application\/ld\+json|timelapse/);
 	});
+});
+
+it("describes this service and links the privacy notice", async () => {
+	const { handleLlms } = await import("./seo");
+	const body = await handleLlms().text();
+	expect(body).toContain("# 十三月简历");
+	expect(body).toContain("/privacy");
+	expect(body).toContain("Reactive Resume");
+	expect(body).not.toMatch(/funded by donations|no tracking|discord.gg/i);
 });

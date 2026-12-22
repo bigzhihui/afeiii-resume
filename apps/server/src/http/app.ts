@@ -128,6 +128,14 @@ export function createApp(options: AppOptions = {}) {
 	// (Vercel), it also compresses at its edge.
 	if (options.serveStatic !== false) app.use("/*", compress());
 
+	for (const [alias, target] of [
+		["/index.html", "/"],
+		["/ats-checker/", "/ats-checker"],
+		["/privacy/", "/privacy"],
+	] as const) {
+		app.on(["GET", "HEAD"], alias, (c) => c.redirect(target + new URL(c.req.url).search, 301));
+	}
+
 	// Must precede the static middleware: serveStatic resolves "/" to dist/index.html and would
 	// return it verbatim, skipping the OpenGraph/Twitter/canonical/JSON-LD injection in handleWebApp.
 	app.on(["GET", "HEAD"], "/", (c) => handleWebApp(c.req.raw, options.readWebFile));

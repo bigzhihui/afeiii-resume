@@ -1,21 +1,11 @@
-import type { Locale } from "@reactive-resume/utils/locale";
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@reactive-resume/env/server";
-import { templateSchema } from "@reactive-resume/schema/templates";
-import {
-	appName,
-	appTitle,
-	appDescription,
-	repositoryUrl,
-	sourceCodeUrl,
-	supportEmail,
-	privacyTitle,
-	privacyDescription,
-} from "@reactive-resume/utils/brand";
-import { defaultLocale, getLocaleAlternates, isLocale, localizedUrl } from "@reactive-resume/utils/locale";
+import { appName, appTitle, appDescription, privacyTitle, privacyDescription } from "@reactive-resume/utils/brand";
+import { defaultLocale, isLocale, shouldNoindexLocale } from "@reactive-resume/utils/locale";
+import { marketingSeo } from "@reactive-resume/utils/marketing";
 
 function resolveWebDistPath() {
 	const candidates = [
@@ -84,134 +74,37 @@ const BASE_SECURITY_HEADERS = {
 		"default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com; connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
 };
 
-const githubUrl = repositoryUrl;
-// The English copy, for a build without prerendered pages; a prerendered page carries its own locale's title and
-// description, and the social cards reuse them.
-const ROOT_TITLE = appTitle;
-const ROOT_DESCRIPTION = appDescription;
-const ATS_CHECKER_TITLE = `Free ATS resume checker — ${appName}`;
+const ATS_CHECKER_TITLE = `免费 ATS 简历检测与岗位关键词匹配 — ${appName}`;
 const ATS_CHECKER_DESCRIPTION =
-	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
+	"在线检查 PDF 简历的文字、排版、中文日期和章节，粘贴职位描述即可对照岗位关键词。基础检测在浏览器本地完成，无需登录。";
 
-type StructuredData = Record<string, unknown>;
-
-/** Who makes Reactive Resume, referenced by id from every page's structured data. */
-function organization(origin: string): StructuredData {
-	return {
-		"@type": "Organization",
-		"@id": `${origin}/#organization`,
-		name: appName,
-		url: `${origin}/`,
-		contactPoint: { "@type": "ContactPoint", contactType: "support", email: supportEmail },
-		logo: { "@type": "ImageObject", url: `${origin}/pwa-512x512.png`, width: 512, height: 512 },
-		sameAs: [githubUrl],
-	};
+function createPageSeoMarkup({ url, alternates, properties, names, json }: ReturnType<typeof marketingSeo>) {
+	return [
+		`<link rel="canonical" href="${escapeAttribute(url)}">`,
+		...alternates.map(
+			({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeAttribute(href)}">`,
+		),
+		...Object.entries(properties).map(([key, value]) => `<meta property="${key}" content="${escapeAttribute(value)}">`),
+		...Object.entries(names).map(([key, value]) => `<meta name="${key}" content="${escapeAttribute(value)}">`),
+		`<script type="application/ld+json">${json}</script>`,
+	].join("\n");
 }
 
-function homepageStructuredData(origin: string): StructuredData {
-	const rootUrl = `${origin}/`;
-	return {
-		"@context": "https://schema.org",
-		"@graph": [
-			organization(origin),
-			{
-				"@type": "WebSite",
-				"@id": `${origin}/#website`,
-				name: appName,
-				url: rootUrl,
-				publisher: { "@id": `${origin}/#organization` },
-			},
-			{
-				"@type": ["SoftwareApplication", "WebApplication"],
-				name: appName,
-				url: rootUrl,
-				description: ROOT_DESCRIPTION,
-				applicationCategory: "BusinessApplication",
-				operatingSystem: "Web",
-				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-				license: `${githubUrl}/blob/main/LICENSE`,
-				codeRepository: sourceCodeUrl,
-				publisher: { "@id": `${origin}/#organization` },
-				featureList: [
-					"Resume editor with a live page preview",
-					`${templateSchema.options.length} templates`,
-					"PDF, Word (DOCX), Markdown and JSON export",
-					"Import from PDF, LinkedIn, JSON Resume and Word",
-					"ATS readability checker",
-					"Public or password-protected sharing links",
-					"Cover letters and a job application tracker",
-					"Optional AI assistant with your own API key",
-					"Self-hosting with Docker",
-				],
-			},
-		],
-	};
+function decodeMeta(value: string) {
+	return value
+		.replaceAll("&lt;", "<")
+		.replaceAll("&gt;", ">")
+		.replaceAll("&quot;", '"')
+		.replaceAll("&#39;", "'")
+		.replaceAll("&#x27;", "'")
+		.replaceAll("&amp;", "&");
 }
 
-function atsCheckerStructuredData(origin: string): StructuredData {
-	return {
-		"@context": "https://schema.org",
-		"@graph": [
-			organization(origin),
-			{
-				"@type": "WebApplication",
-				name: "ATS Checker",
-				url: `${origin}/ats-checker`,
-				description: ATS_CHECKER_DESCRIPTION,
-				applicationCategory: "BusinessApplication",
-				operatingSystem: "Web",
-				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: appName, url: `${origin}/` },
-				provider: { "@id": `${origin}/#organization` },
-			},
-		],
-	};
-}
-
-type PageSeoOptions = {
-	/** The page's plain address: the canonical for the default locale, and the base of its hreflang alternates. */
-	canonicalUrl: string;
-	locale: Locale;
-	/** A `?locale=` request is canonical for its own language. */
-	requested: boolean;
-	/** Already HTML-escaped, as the page's own <title> and description are. */
-	title: string;
-	description: string;
-	imageUrl: string;
-	structuredData: StructuredData;
-};
-
-function createPageSeoMarkup(options: PageSeoOptions) {
-	const pageUrl = options.requested ? localizedUrl(options.canonicalUrl, options.locale) : options.canonicalUrl;
-	const alternates = getLocaleAlternates(options.canonicalUrl)
-		.map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeAttribute(href)}">`)
-		.join("");
-
-	return `
-		<link rel="canonical" href="${escapeAttribute(pageUrl)}">
-		${alternates}
-		<meta property="og:type" content="website">
-		<meta property="og:site_name" content="${appName}">
-		<meta property="og:locale" content="${options.locale.replace("-", "_")}">
-		<meta property="og:title" content="${options.title}">
-		<meta property="og:description" content="${options.description}">
-		<meta property="og:url" content="${escapeAttribute(pageUrl)}">
-		<meta property="og:image" content="${options.imageUrl}">
-		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:title" content="${options.title}">
-		<meta name="twitter:description" content="${options.description}">
-		<meta name="twitter:image" content="${options.imageUrl}">
-		<script type="application/ld+json">${JSON.stringify(options.structuredData)}</script>
-	`;
-}
-
-/** The title and description a page was built with, still HTML-escaped. */
+/** The title and description a page was built with, decoded for use in both HTML and JSON. */
 function readPageMeta(html: string, fallback: { title: string; description: string }) {
 	return {
-		title: html.match(/<title>([^<]*)<\/title>/)?.[1] ?? fallback.title,
-		description: html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? fallback.description,
+		title: decodeMeta(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? fallback.title),
+		description: decodeMeta(html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? fallback.description),
 	};
 }
 
@@ -296,15 +189,15 @@ function getFallbackResponseHeaders(pathname: string) {
 }
 
 /**
- * A prerendered page's language: a `?locale=` address first (its hreflang alternates), then the visitor's saved
+ * A prerendered page's language: a `?locale=` address first, then the visitor's saved
  * choice, in the order the app reads them (apps/web/src/libs/locale.ts).
  */
 function getPageLocale(request: Request) {
 	const requested = new URL(request.url).searchParams.get("locale");
-	if (isLocale(requested)) return { locale: requested, requested: true };
+	if (isLocale(requested)) return { locale: requested, requested };
 
 	const saved = request.headers.get("cookie")?.match(/(?:^|;\s*)locale=([^;]*)/)?.[1] ?? "";
-	return { locale: isLocale(saved) ? saved : defaultLocale, requested: false };
+	return { locale: isLocale(saved) ? saved : defaultLocale, requested: null };
 }
 
 function notFoundResponse(options: { head?: boolean; noindex?: boolean } = {}) {
@@ -328,36 +221,23 @@ const prerenderedPages: Record<
 	{
 		name: string;
 		meta: { title: string; description: string };
-		image: string;
-		structuredData: (origin: string) => StructuredData;
 		/** The page when the build has no prerendered copy: the app shell, titled for the page. */
 		fallback: (shell: string) => string;
 	}
 > = {
 	"/": {
 		name: "home",
-		meta: { title: ROOT_TITLE, description: ROOT_DESCRIPTION },
-		image: "/opengraph/banner.jpg",
-		structuredData: homepageStructuredData,
+		meta: { title: appTitle, description: appDescription },
 		fallback: (shell) => shell,
 	},
 	"/ats-checker": {
 		name: "ats-checker",
 		meta: { title: ATS_CHECKER_TITLE, description: ATS_CHECKER_DESCRIPTION },
-		image: "/opengraph/ats-checker.png",
-		structuredData: atsCheckerStructuredData,
 		fallback: (shell) => withMeta(shell, { title: ATS_CHECKER_TITLE, description: ATS_CHECKER_DESCRIPTION }),
 	},
 	"/privacy": {
 		name: "privacy",
 		meta: { title: privacyTitle, description: privacyDescription },
-		image: "/opengraph/banner.jpg",
-		structuredData: (origin) => ({
-			"@context": "https://schema.org",
-			"@type": "WebPage",
-			name: privacyTitle,
-			url: `${origin}/privacy`,
-		}),
 		fallback: (shell) => withMeta(shell, { title: privacyTitle, description: privacyDescription }),
 	},
 };
@@ -376,7 +256,14 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 	const headers = getFallbackResponseHeaders(pathname);
 	if (!headers) return notFoundResponse({ head: isHead, noindex: true });
 
-	if (isHead) return new Response(null, { status: 200, headers });
+	const prerendered = Object.hasOwn(prerenderedPages, pathname) ? prerenderedPages[pathname] : undefined;
+	const { locale, requested } = getPageLocale(request);
+	const responseHeaders = new Headers(headers);
+	if (prerendered && !(pathname === "/" && env.ROOT_RESUME_ID)) {
+		responseHeaders.set("Vary", "Cookie");
+		if (shouldNoindexLocale(requested)) responseHeaders.set("X-Robots-Tag", "noindex, follow");
+	}
+	if (isHead) return new Response(null, { status: 200, headers: responseHeaders });
 
 	const html = await readFile(indexHtmlPath);
 
@@ -394,27 +281,20 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 		);
 	}
 
-	const prerendered = prerenderedPages[pathname];
 	if (prerendered) {
-		const { locale, requested } = getPageLocale(request);
 		const origin = new URL(env.APP_URL).origin;
 		// Without a prerendered page (a build that skipped it), the app renders the page in the browser.
 		const page = await readFile(`${prerenderRoot}/${prerendered.name}/${locale}.html`).catch(() =>
 			prerendered.fallback(html),
 		);
-		const markup = createPageSeoMarkup({
-			canonicalUrl: new URL(pathname, env.APP_URL).toString(),
-			locale,
-			requested,
-			...readPageMeta(page, prerendered.meta),
-			imageUrl: `${origin}${prerendered.image}`,
-			structuredData: prerendered.structuredData(origin),
-		});
+		const markup = createPageSeoMarkup(
+			marketingSeo(origin, pathname, locale, requested, readPageMeta(page, prerendered.meta)),
+		);
 
 		// The saved locale changes what this address shows, so caches have to key on the cookie.
 		return new Response(
 			page.replace("</head>", () => `${markup}</head>`),
-			{ headers: { ...headers, Vary: "Cookie" } },
+			{ headers: responseHeaders },
 		);
 	}
 

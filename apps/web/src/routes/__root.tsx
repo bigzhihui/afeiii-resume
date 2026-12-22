@@ -43,8 +43,7 @@ const iconContextValue: IconProps = { size: 16, weight: "regular" };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
 	component: RootComponent,
-	// index.html carries the tags that never change (charset, viewport, icons, manifest); the server adds each page's
-	// canonical link, social cards and structured data. The router only keeps the title and description current.
+	// MarketingHead owns social cards, structured data and language links on public pages.
 	head: () => {
 		const { title, description } = getHomepageMeta();
 		return { meta: [{ title }, { name: "description", content: description }] };

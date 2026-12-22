@@ -13397,10 +13397,6 @@ msgid "Cookies, preferences, and service logs"
 msgstr "Cookies, preferences, and service logs"
 
 #: src/features/privacy/page.tsx
-msgid "If you configure an AI provider and use an AI feature, the content needed for that request is sent to the selected provider. Review that provider's data policy before using it. External documentation, donation, and community links lead to services with their own policies."
-msgstr "If you configure an AI provider and use an AI feature, the content needed for that request is sent to the selected provider. Review that provider's data policy before using it. External documentation, donation, and community links lead to services with their own policies."
-
-#: src/features/privacy/page.tsx
 msgid "Manage your data and contact us"
 msgstr "Manage your data and contact us"
 
@@ -13421,10 +13417,6 @@ msgid "Resend privacy policy"
 msgstr "Resend privacy policy"
 
 #: src/features/privacy/page.tsx
-msgid "This notice applies to this resume website and its account, resume, and email features."
-msgstr "This notice applies to this resume website and its account, resume, and email features."
-
-#: src/features/privacy/page.tsx
 msgid "This service is operated as part of afeiii.com and is based on the open-source Reactive Resume project. It is hosted in Oracle Cloud's US West (Phoenix) region."
 msgstr "This service is operated as part of afeiii.com and is based on the open-source Reactive Resume project. It is hosted in Oracle Cloud's US West (Phoenix) region."
 
@@ -13443,10 +13435,6 @@ msgstr "We use Resend to send account verification, password-reset, and email-ch
 #: src/features/privacy/page.tsx
 msgid "Who operates this service"
 msgstr "Who operates this service"
-
-#: src/features/privacy/page.tsx
-msgid "You can edit and export your resumes and delete your account in account settings. If you need help accessing or deleting data, contact us. Operational backups, when present, may retain earlier copies until they are replaced."
-msgstr "You can edit and export your resumes and delete your account in account settings. If you need help accessing or deleting data, contact us. Operational backups, when present, may retain earlier copies until they are replaced."
 
 #: src/features/privacy/page.tsx
 msgid "Your account name, username, email address, password hash, resume content, uploaded images, and saved application or cover-letter content are stored on our server and database to provide the features you use. Passwords are stored as hashes, not as readable text."
@@ -13489,11 +13477,6 @@ msgstr "Retry security check"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
-msgid "privacy.updated20261014"
-msgstr "Updated: October 14, 2026"
-
-#. js-lingui-explicit-id
-#: src/features/privacy/page.tsx
 msgid "privacy.botProtection"
 msgstr "Protection against automated abuse"
 
@@ -13512,3 +13495,129 @@ msgstr "Cloudflare privacy policy"
 #: src/libs/seo.ts
 msgid "privacy.title"
 msgstr "Privacy Policy"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.updated20261222"
+msgstr "Updated December 22, 2026"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+#: src/libs/seo.ts
+msgid "privacy.overview"
+msgstr "ATS checks run in your browser. Importing a resume saves its contents to your account. Learn how to clear pending files, manage feedback and delete your data."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.checks"
+msgstr "Checking a PDF and importing it"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.local"
+msgstr "The ATS checker reads the PDF and compares the job description in your browser. The check itself does not send either to our server or create a resume in your account."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.import"
+msgstr "If you choose to import and edit, the browser parses the PDF and sends the resulting resume data to the server for storage under the signed-in account. If you are already signed in, import starts immediately."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.pending"
+msgstr "If you are signed out, the original PDF waits in this browser’s site storage (IndexedDB). Returning through the sign-in or registration flow reads and removes that temporary copy, then starts the import automatically. The copy may already be gone if import fails."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.clear"
+msgstr "Pending files expire after 30 minutes. We discard expired copies when you next open the checker or return to import. Closing a tab alone does not erase them. On shared devices, use Clear pending files in the checker or clear site data for resume.afeiii.com. Clearing site data can sign you out but does not delete saved resumes."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.checkerLink"
+msgstr "Open the ATS checker"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.saved"
+msgstr "Edits to saved resumes are synced to your account so you can reopen them on another device. Signing out or clearing browser history does not remove these records."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.share"
+msgstr "To stop sharing, set the resume to Private in its sharing settings. Check visibility again after restoring a resume from Trash."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.feedbackHeading"
+msgstr "Feedback and optional usage statistics"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.feedback"
+msgstr "When you submit feedback, the form sends the issue category, message, optional contact email, site and tool identifiers and a request ID to afeiii.com to investigate and reply. It does not attach your resume. Do not paste resume text, passwords or verification codes."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.stats"
+msgstr "Anonymous usage statistics are off by default. The feedback panel lets you opt in or out for this browser. Events contain site, tool, operation ID and stage, such as start, success, failure or download. They exclude file names, resume text and job descriptions."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analytics"
+msgstr "Public page analytics"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analyticsBody"
+msgstr "Cloudflare Web Analytics measures visits and performance on the homepage, ATS checker and privacy notice without analytics cookies. The site does not load this script directly on account, editor or public resume pages. This is separate from optional usage statistics."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analyticsLink"
+msgstr "Read the main site’s privacy notice"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.deleteOne"
+msgstr "In Documents, open the resume menu and choose Move to Trash. Unlock it first if necessary. In Trash, choose Restore or Delete now and confirm. Permanent deletion cannot be undone. Items in Trash for more than 30 days are eligible for cleanup. Cleanup may happen later."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.deleteAll"
+msgstr "In Settings → Account → Your data, use Export everything to download a ZIP of documents and applications. To delete the account, choose Delete account, type delete and confirm. This permanently removes the account and associated records and disables public links. The service also attempts to remove uploaded files."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.help"
+msgstr "Account deletion does not clear pending files in your browser or remove separately submitted feedback. Backups may retain older copies until replaced. For help with access, deletion or feedback, email us with the approximate submission time and a brief description. Do not send passwords or full resumes."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.external"
+msgstr "If you configure and use an AI service, we send the content needed for your request to the selected provider. Review its data policy first. External sites have their own privacy policies."
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.remove"
+msgstr "Clear pending files"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.removed"
+msgstr "Pending files cleared."
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.missing"
+msgstr "The temporary file expired or was cleared. Please select the PDF again."
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.storage"
+msgstr "Cannot access temporary files. Check browser storage permissions or sign in before importing."
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.waiting"
+msgstr "Pending PDFs in this browser expire after 30 minutes. Clear all of them to cancel pending imports."

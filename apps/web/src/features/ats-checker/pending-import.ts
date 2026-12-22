@@ -4,7 +4,6 @@
  */
 const DB = "reactive-resume";
 const STORE = "pending-import";
-const KEY = "ats-checker";
 
 function open(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
@@ -15,25 +14,57 @@ function open(): Promise<IDBDatabase> {
 	});
 }
 
-async function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+// Wait for commit, not just the first request. Reading and deleting a file must be atomic across tabs.
+async function write<T>(work: (store: IDBObjectStore, done: (value: T) => void) => void): Promise<T> {
 	const db = await open();
 	try {
 		return await new Promise<T>((resolve, reject) => {
-			const request = work(db.transaction(STORE, mode).objectStore(STORE));
-			request.onsuccess = () => resolve(request.result);
-			request.onerror = () => reject(request.error);
+			const tx = db.transaction(STORE, "readwrite");
+			let result: T;
+			tx.oncomplete = () => resolve(result);
+			tx.onabort = () => reject(tx.error ?? new Error("Pending import aborted"));
+			work(tx.objectStore(STORE), (value) => {
+				result = value;
+			});
 		});
 	} finally {
 		db.close();
 	}
 }
 
-export const savePendingImport = (file: File) =>
-	run("readwrite", (store) => store.put(file, KEY)).then(() => undefined);
+export async function savePendingImport(file: File) {
+	const id = crypto.randomUUID();
+	await write<void>((store) => {
+		store.add({ file, expiresAt: Date.now() + 30 * 60_000 }, id);
+	});
+	return id;
+}
 
-/** The waiting file, removed as it's read so it's imported once. */
-export async function takePendingImport(): Promise<File | null> {
-	const file = await run<unknown>("readonly", (store) => store.get(KEY));
-	await run("readwrite", (store) => store.delete(KEY));
-	return file instanceof File ? file : null;
+export function clearPendingImports() {
+	return write<void>((store) => {
+		store.clear();
+	});
+}
+
+// Old single-key records have no expiry or matching callback. Never import those.
+export function collectPendingImports(id?: string) {
+	return write<{ file: File | null; remaining: boolean }>((store, done) => {
+		let file: File | null = null;
+		let remaining = false;
+		const request = store.openCursor();
+		request.onsuccess = () => {
+			const cursor = request.result;
+			if (!cursor) {
+				done({ file, remaining });
+				return;
+			}
+			const item = cursor.value;
+			if (!(item?.file instanceof File) || !(item.expiresAt > Date.now())) cursor.delete();
+			else if (cursor.key === id) {
+				file = item.file;
+				cursor.delete();
+			} else remaining = true;
+			cursor.continue();
+		};
+	});
 }

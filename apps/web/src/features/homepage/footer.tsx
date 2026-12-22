@@ -2,13 +2,12 @@ import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { appName, repositoryUrl, sourceCodeUrl, supportEmail, feedbackUrl } from "@reactive-resume/utils/brand";
+import { appName, sourceCodeUrl, supportEmail, feedbackUrl } from "@reactive-resume/utils/brand";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
 import { labelClass } from "./ui";
 
-const githubUrl = repositoryUrl;
-const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
+const licenseUrl = sourceCodeUrl.replace("/tree/", "/blob/") + "/LICENSE";
 const linkClass = "text-ink transition-colors hover:text-accent-text";
 
 type FooterLink = { label: string; href: string } | { label: string; to: "/ats-checker" | "/dashboard" };
@@ -28,23 +27,15 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		id: "resources",
 		title: t`Resources`,
 		links: [
-			{ label: t`About`, href: "https://docs.rxresu.me/getting-started" },
-			{ label: t`Documentation`, href: "https://docs.rxresu.me" },
-			{ label: t`Changelog`, href: "https://docs.rxresu.me/changelog" },
+			{ label: t`Questions`, href: "#faq" },
 			{ label: t`Source code`, href: sourceCodeUrl },
-			{ label: t`Self-hosting`, href: "https://docs.rxresu.me" },
 		],
 	},
 	{
 		id: "community",
-		title: t`Community`,
+		title: t`Support`,
 		links: [
-			{ label: t`Discord`, href: "https://discord.gg/aSyA5ZSxpb" },
-			{ label: t`Subreddit`, href: "https://reddit.com/r/reactiveresume" },
-			{ label: t`Translations`, href: "https://crowdin.com/project/reactive-resume" },
-			{ label: t`Contact`, href: `mailto:${supportEmail}` },
-			{ label: "LinkedIn", href: "https://www.linkedin.com/company/reactive-resume" },
-			{ label: "Amruth Pillai · X", href: "https://x.com/KingOKings" },
+			{ label: supportEmail, href: `mailto:${supportEmail}` },
 			{ label: t`Report an issue`, href: feedbackUrl },
 		],
 	},
@@ -105,12 +96,7 @@ export function LandingFooter() {
 				>
 					PDF 工具
 				</a>
-				<a
-					href="https://resume.afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
+				<a href="#top" className="text-ink-3 hover:text-accent-text">
 					在线简历
 				</a>
 				<a
@@ -149,7 +135,7 @@ export function LandingFooter() {
 						className="-ms-[18px] -mt-[22px] -mb-[18px] hidden size-[140px] dark:block"
 					/>
 					<div className="flex flex-col gap-1 font-ui text-[13px] leading-normal text-ink-3">
-						<p>{t`By the community, for the community.`}</p>
+						<p>{t`This website is based on Reactive Resume, an open-source project by Amruth Pillai and its contributors, licensed under the MIT License.`}</p>
 						<p>
 							<Trans>
 								Licensed under{" "}

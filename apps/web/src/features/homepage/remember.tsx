@@ -100,7 +100,7 @@ export function Remember() {
 	// The pencilled hint by the switch stays until the switch has been tried.
 	const [switched, setSwitched] = useState(false);
 	const draft = useDraft(destination, withResult);
-	const remember = t`Remember`;
+	const remember = t`Knowledge`;
 
 	// Phones get the short names; the sheet's first line says where each draft goes.
 	const destinations: { value: Destination; label: string; short: string }[] = [

@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { templateSchema } from "@reactive-resume/schema/templates";
+import { supportEmail } from "@reactive-resume/utils/brand";
 import { localeSchema } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
@@ -38,6 +39,7 @@ function useQuestions(): Question[] {
 		},
 		{
 			id: "privacy",
+			link: { label: t`Privacy policy`, href: "/privacy" },
 			question: t`Who can see my resume?`,
 			answer: t`Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it.`,
 		},
@@ -65,7 +67,6 @@ function useQuestions(): Question[] {
 			id: "self-host",
 			question: t`Can I host it myself?`,
 			answer: t`Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage.`,
-			link: { label: t`Read the self-hosting guide`, href: "https://docs.rxresu.me/self-hosting/docker" },
 		},
 		{
 			id: "languages",
@@ -185,16 +186,9 @@ export function Faq() {
 					</Trans>
 				</h2>
 				<p className="max-w-[24em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-					<Trans>
-						9 short answers to what people ask before they start. Anything else, ask on{" "}
-						<a
-							href="https://discord.gg/aSyA5ZSxpb"
-							className="text-accent-text italic underline underline-offset-[3px] transition-colors hover:text-accent-hover"
-						>
-							Discord
-						</a>
-						.
-					</Trans>
+					<a href={`mailto:${supportEmail}`} className="text-accent-text underline underline-offset-4">
+						{supportEmail}
+					</a>
 				</p>
 			</div>
 

@@ -106,12 +106,18 @@ function findLinkMismatches(raw: RawExtraction, document: ExtractedDocument): { 
 	return mismatches;
 }
 
-function looksLikeName(line: TextLine): boolean {
+function looksLikeName(line: TextLine, index: number): boolean {
 	const text = line.text.trim();
 	if (text.length === 0 || text.length > 60) return false;
 	if (EMAIL_TEST.test(text)) return false;
 	if (/\d/.test(text)) return false;
 
+	// Only consider short, standalone Chinese names in the header, not section titles.
+	if (index < 3 && /^\p{Script=Han}{2,4}$/u.test(text)) {
+		return !/(简历|简介|信息|经历|经验|技能|背景|教育|能力|评价|项目|求职|意向|证书|荣誉|联系|技术栈|专业|大学|公司|工程师|设计师|分析师|经理|运营|开发|姓名|电话|邮箱|性别|年龄|地址|城市|岗位|学历|实习|工作|语言)/u.test(
+			text,
+		);
+	}
 	const words = text.split(/\s+/);
 	if (words.length < 2 || words.length > MAX_NAME_WORDS) return false;
 

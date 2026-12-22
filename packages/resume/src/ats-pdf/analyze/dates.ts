@@ -6,13 +6,29 @@ import {
 	parseSingleDate,
 } from "@reactive-resume/schema/resume/period";
 
+const CHINESE_DATE = String.raw`\d{4}\s*年(?:\s*\d{1,2}\s*月)?`;
+const YEAR_MONTH = String.raw`(?:${CHINESE_DATE}|\d{4}\.\d{1,2}(?!\d))`;
+const CHINESE_RANGE = String.raw`${YEAR_MONTH}\s*(?:至今|[-–—~～至到]\s*(?:${YEAR_MONTH}|至今|现在))`;
+
+// Keep the PDF spelling for highlights and reuse the period parser for validation.
+function normalizeDate(raw: string) {
+	if (!raw.includes("年") && !/^\d{4}\./.test(raw)) return raw;
+	return raw
+		.replace(/(\d{4})\.(\d{1,2})/g, "$2/$1")
+		.replace(/(\d{4})\s*年(?:\s*(\d{1,2})\s*月)?/g, (_, year: string, month?: string) =>
+			month ? month + "/" + year : year,
+		)
+		.replace(/\s*[-–—~～到至]?\s*(?:至今|现在)$/, " – Present")
+		.replace(/[至到~～]/, " – ");
+}
+
 const MONTH_WORD = String.raw`[A-Za-z]{3,9}\.?`;
 const ENDPOINT = String.raw`(?:${MONTH_WORD}\s*'?\d{2,4}|\d{1,2}[/.\-]\d{2,4}|\d{4})`;
 const ONGOING = String.raw`(?:present|current|currently|now|ongoing|to\s?date|today)`;
 const SEPARATOR = String.raw`\s*(?:[-–—~]|to|through|until)\s*`;
 
-const RANGE_PATTERN = new RegExp(`${ENDPOINT}${SEPARATOR}(?:${ENDPOINT}|${ONGOING})`, "gi");
-const SINGLE_PATTERN = new RegExp(String.raw`\b(?:${MONTH_WORD}\s+\d{4}|\d{1,2}/\d{4})\b`, "gi");
+const RANGE_PATTERN = new RegExp(`${CHINESE_RANGE}|${ENDPOINT}${SEPARATOR}(?:${ENDPOINT}|${ONGOING})`, "gi");
+const SINGLE_PATTERN = new RegExp(String.raw`${CHINESE_DATE}|\b(?:${MONTH_WORD}\s+\d{4}|\d{1,2}/\d{4})\b`, "gi");
 
 /** A numeric date whose first two components could each be a month or a day. */
 const AMBIGUOUS_NUMERIC_PATTERN = /\b(0?[1-9]|1[0-2])[/.-](0?[1-9]|[12]\d|3[01])[/.-](\d{2}|\d{4})\b/g;
@@ -62,10 +78,11 @@ function toToken(
 	locale: string,
 	now: Date,
 ): DateToken {
-	const base = { raw, page, lineIndex, kind, shape: shapeOf(raw) } as const;
+	const normalized = normalizeDate(raw);
+	const base = { raw, page, lineIndex, kind, shape: shapeOf(normalized) } as const;
 
 	if (kind === "single") {
-		const parsed = parseSingleDate(raw, locale);
+		const parsed = parseSingleDate(normalized, locale);
 		return {
 			...base,
 			parsed: parsed !== null,
@@ -77,7 +94,7 @@ function toToken(
 		};
 	}
 
-	const parsed = parsePeriod(raw, locale);
+	const parsed = parsePeriod(normalized, locale);
 	if (!parsed) {
 		return { ...base, parsed: false, ongoing: false, startYear: null, endYear: null, reversed: false, future: false };
 	}

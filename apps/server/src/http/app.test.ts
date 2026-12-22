@@ -256,3 +256,19 @@ it("rejects oversized REST requests before parsing multipart uploads", async () 
 	expect(response.headers.get("cache-control")).toBe("no-store");
 	expect(mocks.handleOpenApi).not.toHaveBeenCalled();
 });
+
+it.each([
+	["/index.html", "/"],
+	["/privacy/", "/privacy"],
+	["/ats-checker/", "/ats-checker"],
+])("redirects %s before serving static files", async (alias, target) => {
+	const { createApp } = await import("./app");
+	for (const method of ["GET", "HEAD"]) {
+		const response = await createApp().request("http://localhost:3000" + alias + "?locale=en-US&import=true", {
+			method,
+		});
+		expect(response.status).toBe(301);
+		expect(response.headers.get("location")).toBe(target + "?locale=en-US&import=true");
+	}
+	expect(mocks.serveWebDistStatic).not.toHaveBeenCalled();
+});

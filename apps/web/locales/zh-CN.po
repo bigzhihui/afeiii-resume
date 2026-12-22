@@ -70,7 +70,7 @@ msgstr "技能中添加“{written}”"
 
 #: src/features/homepage/prepare.tsx
 msgid "“How did you measure the onboarding redesign?”"
-msgstr "“您是如何衡量新手引导改版效果的？”"
+msgstr "“你是如何衡量新手引导改版效果的？”"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "(no header)"
@@ -532,7 +532,7 @@ msgstr "{filled}/5 部分"
 
 #: src/features/ats-checker/checker.tsx
 msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {# 问题可能会让您失去比赛机会。} other {# 问题可能会让您输掉一场比赛。}}"
+msgstr "{issues, plural, other {发现 # 项可能影响解析的问题。}}"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
@@ -750,7 +750,7 @@ msgstr "+{extra} 更多"
 
 #: src/features/homepage/hero.tsx
 msgid "+13 pts activation"
-msgstr "+13 点激活"
+msgstr "激活率提升 13 个百分点"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "<0>Nothing to fix.</0> Every check passes."
@@ -905,7 +905,7 @@ msgstr "有一款字体被引用但未嵌入。"
 #: src/features/homepage/sections.tsx
 #: src/libs/seo.ts
 msgid "A free and open-source resume builder"
-msgstr "免费的开源简历生成器"
+msgstr "免费在线简历制作与模板选择，支持 PDF 和 Word 导出"
 
 #: src/features/ats-checker/messages.ts
 msgid "A full-height gap splits this page into two columns."
@@ -1428,7 +1428,7 @@ msgstr "先进的"
 
 #: src/features/ats-checker/messages.ts
 msgid "Advice for the person reading it. None of this affects the score."
-msgstr "给读者的建议。这些都不会影响分数。"
+msgstr "措辞建议单独列出，不影响可读性评分。"
 
 #: src/libs/locale.ts
 msgid "Afrikaans"
@@ -1742,7 +1742,7 @@ msgstr "一旦有组织就会出现在页面上。"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "申请人跟踪系统会在任何人阅读之前将您的 PDF 转换为纯文本。检查器也会做同样的事情，使用浏览器中的 PDF.js 库，然后根据文本的可靠程度，而不是根据您获得工作的机会，对您的简历存活率进行评分：0 到 100。"
+msgstr "ATS 是招聘方管理应聘信息的系统。这里用 PDF.js 在浏览器中提取文字，给出 0 到 100 分的可读性评分。不同招聘系统的解析结果可能有差异，岗位关键词匹配单独显示。"
 
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
@@ -1866,7 +1866,7 @@ msgstr "投递"
 
 #: src/features/homepage/remember.tsx
 msgid "Apply · Describe a product improvement you led."
-msgstr "投递 · 描述一项您主导的产品改进。"
+msgstr "投递 · 描述一项你主导的产品改进。"
 
 #: src/features/homepage/prepare.tsx
 msgid "Apply 1 change"
@@ -1890,7 +1890,7 @@ msgstr "研究领域"
 
 #: src/features/ats-checker/checker.tsx
 msgid "As software reads it"
-msgstr "当软件读取时"
+msgstr "提取的文字"
 
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
@@ -1960,7 +1960,7 @@ msgstr "有问<0>必答。</0>"
 
 #: src/features/homepage/prepare.tsx
 msgid "Asks for an example of your onboarding work."
-msgstr "希望看到您在新手引导方面的工作示例。"
+msgstr "希望看到你在新手引导方面的工作示例。"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect Ratio"
@@ -1976,7 +1976,7 @@ msgstr "助手"
 
 #: src/features/homepage/sections.tsx
 msgid "Assistant (your key)"
-msgstr "助理（你的钥匙）"
+msgstr "助手（自备密钥）"
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Assistant conversations"
@@ -1997,7 +1997,7 @@ msgstr "在 Northwind Labs，大多数新团队还没完成设置就停滞了。
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
-msgstr "ATS检查器"
+msgstr "ATS 简历检查器"
 
 #: src/features/command-palette/pages/navigation.tsx
 msgid "ATS Checker"
@@ -2250,7 +2250,7 @@ msgstr "简报自动刷新已暂停"
 
 #: src/features/homepage/ui.tsx
 msgid "Build your resume"
-msgstr "建立你的简历"
+msgstr "开始制作简历"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -2267,7 +2267,7 @@ msgstr "搭建了被六个产品团队使用的共享设计系统。"
 
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
-msgstr "基于职位公告、Sam 的消息和您最有力的两个故事生成。"
+msgstr "基于职位描述、Sam 的消息和你最有力的两个故事生成。"
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Built-in reader"
@@ -2297,7 +2297,7 @@ msgstr "日历"
 
 #: src/features/homepage/faq.tsx
 msgid "Can I host it myself?"
-msgstr "我可以自己主持吗？"
+msgstr "可以自己部署吗？"
 
 #: src/features/homepage/faq.tsx
 msgid "Can I import a resume I already have?"
@@ -2309,7 +2309,7 @@ msgstr "它能帮我准备面试吗？"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Can software read your resume?"
-msgstr "软件可以读取您的简历吗？"
+msgstr "ATS 简历检查器"
 
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -2341,7 +2341,7 @@ msgstr "职业"
 
 #: src/features/homepage/sections.tsx
 msgid "Career coach (your key)"
-msgstr "职业教练（您的密钥）"
+msgstr "职业教练（你的密钥）"
 
 #: src/libs/locale.ts
 msgid "Catalan"
@@ -2449,7 +2449,7 @@ msgstr "检查另一个文件"
 
 #: src/features/homepage/check.tsx
 msgid "Check any PDF, no account needed"
-msgstr "查询任意PDF，无需账户"
+msgstr "免登录检查 PDF 简历"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2469,7 +2469,7 @@ msgstr "使用前请核对数字和名称"
 
 #: src/features/homepage/check.tsx
 msgid "Check reads your resume the way hiring software does and explains what to fix in plain words. It runs in your browser, so the file stays with you: 0 uploads."
-msgstr "检查功能会像招聘软件一样读取您的简历，并用简单明了的语言说明需要改进的地方。它在您的浏览器中运行，文件始终留在您的设备上：上传次数为 0。"
+msgstr "无需登录，在浏览器里检查 PDF 的文字、联系方式和阅读顺序。仅检测时不会上传文件。"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Check the details"
@@ -2489,7 +2489,7 @@ msgstr "检查视图"
 
 #: src/libs/seo.ts
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "检查软件是否可以读取您的简历PDF。完全在您的浏览器中运行，因此您的文件永远不会上传。"
+msgstr "在线检查 PDF 简历的文字、排版、中文日期和章节，粘贴职位描述即可对照岗位关键词。基础检测在浏览器本地完成，无需登录。"
 
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
@@ -4580,11 +4580,11 @@ msgstr "每个角色都说明了你所做的事情。关于措辞的意见存在
 
 #: src/features/homepage/faq.tsx
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "每个模板都会导出一个基于文本的 PDF 按阅读顺序排列单词，这就是申请人跟踪系统的内容（ATS）需要解析简历。测试任何 PDF，包括其他地方制作的免费 ATS 检查器显示文本软件摘录以及要修复的内容。"
+msgstr "导出 PDF 后，用 ATS 简历检查器对照原稿和提取出的文字。重点看姓名、邮箱和工作日期是否完整，双栏内容有没有串行。各招聘系统的解析结果可能不同。"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Every term the posting stresses is already there."
-msgstr "招聘启事强调的每个术语都已经存在。"
+msgstr "已找到所有提取出的岗位关键词。"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -4593,7 +4593,7 @@ msgstr "每周"
 #. Hero headline, line 1 of 4: “Everything / you’ve done, / on one / page.”
 #: src/features/homepage/hero.tsx
 msgid "Everything"
-msgstr "你所"
+msgstr "免费"
 
 #. placeholder {0}: application.company
 #: src/features/career/workspace/saved.tsx
@@ -4602,7 +4602,7 @@ msgstr "教练为 {0} 撰写的所有内容，最新的在前。"
 
 #: src/features/homepage/hero.tsx
 msgid "Everything you’ve done, on one page."
-msgstr "您所做的一切都在一页上。"
+msgstr "免费在线制作个人简历"
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -4800,7 +4800,7 @@ msgstr "反馈需要 AI 连接。<0>在设置中添加</0>。在您请求之前�
 
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
-msgstr "支持工单减少尚无数据支撑。请把它说成您观察到的现象。"
+msgstr "支持工单减少尚无数据支撑。请把它说成你观察到的现象。"
 
 #. placeholder {0}: index + 1
 #: src/features/resume/editor/write/basics-card.tsx
@@ -4937,11 +4937,11 @@ msgstr "修正日期"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in a few minutes"
-msgstr "几分钟内修复这些问题"
+msgstr "继续编辑简历"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Fix these in the editor"
-msgstr "在编辑器中修复这些问题"
+msgstr "导入简历并编辑"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
@@ -5097,7 +5097,7 @@ msgstr "昨天发现"
 
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
-msgstr "免费 ATS 简历检查器"
+msgstr "免费 ATS 简历检测与岗位关键词匹配"
 
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -5107,7 +5107,7 @@ msgstr "自由形式"
 
 #: src/libs/seo.ts
 msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "免费、开源的简历制作工具。创建、更新和分享您的简历，支持 PDF 和 Word 下载，无广告，无付费限制。"
+msgstr "按应届生、技术和运营岗位挑选简历模板，参考工作经历示例，在线编辑并免费导出 PDF 或 Word。已有 PDF 简历也可以免登录检查文字和阅读顺序。"
 
 #: src/libs/locale.ts
 msgid "French"
@@ -5184,7 +5184,7 @@ msgstr "在 <0>{0}</0> 获取密钥。它被加密存储并且仅用于您的请
 
 #: src/features/homepage/prepare.tsx
 msgid "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
-msgstr "根据职位公告和您自己的故事获取面试计划。大声练习，然后记录面试情况。"
+msgstr "对照职位描述整理面试提纲，开口练习回答，面试后记下需要补充的细节。"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
@@ -5286,7 +5286,7 @@ msgstr "很乐意在通话中详细介绍。"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
-msgstr "软件难以读取"
+msgstr "文字较难识别"
 
 #: src/features/resume/editor/write/add-section.tsx
 msgid "Have a resume already? <0>Import it</0>"
@@ -5348,7 +5348,7 @@ msgstr "帮忙翻译"
 
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
-msgstr "Alex 您好，确认一下：今天 {time} 您将通过视频与我们的设计团队见面。可以带一个您在新手引导方面的工作示例吗？"
+msgstr "Alex 你好，确认一下：今天 {time} 你将通过视频与我们的设计团队见面。可以带一个你在新手引导方面的工作示例吗？"
 
 #: src/components/level/combobox.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -5604,7 +5604,7 @@ msgstr "导入步骤"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free Reactive Resume. Every issue is waiting for you in Check."
-msgstr "将此文件导入到免费的 Reactive Resume 中。每一个问题都在 Check 中等着您。"
+msgstr "登录后将解析出的简历内容保存到账号，在编辑器中逐项核对。"
 
 #: src/features/documents/documents-page.tsx
 msgid "Import your current resume and we'll lay out every section for you to refine. Or start fresh. Start with your name. Build from there."
@@ -5917,7 +5917,7 @@ msgstr "职位发布"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "职位公告 <0>· 可选，可添加关键词匹配</0>"
+msgstr "职位描述（JD）<0>· 可选，填写后对照岗位关键词</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -6054,7 +6054,7 @@ msgstr "保持原样"
 
 #: src/features/homepage/write.tsx
 msgid "Kept yours"
-msgstr "已保留您的版本"
+msgstr "已保留你的版本"
 
 #. placeholder {0}: keyEnding(provider.apiKeyPreview)
 #: src/features/settings/ai/providers.tsx
@@ -6209,7 +6209,7 @@ msgstr "省略"
 
 #: src/features/homepage/sheet.tsx
 msgid "Led <0>user research</0> for the onboarding redesign; activation rose from 31% to 44%."
-msgstr "为新用户入门体验的重新设计主导<0>用户研究</0>；激活率从31%提高到44%。"
+msgstr "主导新手引导改版的<0>用户研究</0>，激活率从 31% 提升至 44%。"
 
 #: src/features/homepage/prepare.tsx
 msgid "Led research for the onboarding redesign; activation rose from 31% to 44%."
@@ -6612,7 +6612,7 @@ msgstr "主导航"
 
 #: src/features/homepage/design.tsx
 msgid "Make any of them yours."
-msgstr "让其中任何一个成为您的。"
+msgstr "选一款试试。"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
@@ -6796,7 +6796,7 @@ msgstr "消息"
 
 #: src/features/homepage/prepare.tsx
 msgid "Messages · Pasted from your email"
-msgstr "消息 · 从您的邮件粘贴"
+msgstr "消息 · 从你的邮件粘贴"
 
 #: src/features/homepage/remember.tsx
 msgid "Messages · Reply to Sam at Fieldnote"
@@ -6812,7 +6812,7 @@ msgstr "最低基本工资"
 
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
-msgstr "缺少证据只表示您的笔记中尚未体现，并不代表您不具备。"
+msgstr "缺少证据只表示你的笔记中尚未体现，并不代表你不具备。"
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -6905,7 +6905,7 @@ msgstr "大多数系统通过电子邮件地址对候选人进行归档。"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
-msgstr "大部分可读"
+msgstr "部分内容需复核"
 
 #: src/features/ats-checker/messages.ts
 msgid "Move all content inside the page boundaries and re-export."
@@ -7027,7 +7027,7 @@ msgstr "姓名或团队"
 
 #: src/features/homepage/prepare.tsx
 msgid "Name the problem, what you led and how activation was measured."
-msgstr "说明问题、您主导的内容，以及激活率是如何衡量的。"
+msgstr "说明问题、你主导的内容，以及激活率是如何衡量的。"
 
 #: src/dialogs/resume/index.tsx
 msgid "Name the resume after the position you are applying for."
@@ -7309,7 +7309,7 @@ msgstr "还没有钥匙。"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
-msgstr "没有看起来像“职位 + 雇主”这种搭配的行。"
+msgstr "未识别到同时包含职位和公司名称的行。"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "No location"
@@ -7402,7 +7402,7 @@ msgstr "暂无标签"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "No terms stood out in this posting."
-msgstr "这份招聘启事中没有任何突出的条款。"
+msgstr "没有提取到明确的岗位关键词。"
 
 #: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
@@ -7572,7 +7572,7 @@ msgstr "备注"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Nothing here should cost you a match."
-msgstr "这里没有任何事情会让你输掉一场比赛。"
+msgstr "未发现影响解析的明显问题。"
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -7693,7 +7693,7 @@ msgstr "离线 · 已保存在此设备上"
 #. Hero headline, line 3 of 4: “Everything / you’ve done, / on one / page.”
 #: src/features/homepage/hero.tsx
 msgid "on one"
-msgstr "尽在一张"
+msgstr "个人"
 
 #: src/features/resume/share/link-tab.tsx
 msgid "On. Anyone with the link can view. It isn't listed or indexed by search engines."
@@ -7730,7 +7730,7 @@ msgstr "仅适用于该部分内容能够完整显示在一页上的情况。"
 
 #: src/features/homepage/faq.tsx
 msgid "Only if you want it to. Add your own key from OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama or another provider for sharper lines, tailoring to a job posting, coaching for applications and interviews, and reading Word files. Without a key, nothing is sent to an AI service."
-msgstr "仅在您需要时使用。添加您自己的 OpenAI、Anthropic、Google Gemini、OpenRouter、Ollama 或其他提供商的密钥，即可获得更精炼的措辞、按职位发布定制、申请和面试辅导，以及读取 Word 文件。没有密钥时，不会向任何 AI 服务发送内容。"
+msgstr "仅在你需要时使用。添加你自己的 OpenAI、Anthropic、Google Gemini、OpenRouter、Ollama 或其他提供商的密钥，即可获得更精炼的措辞、按职位发布定制、申请和面试辅导，以及读取 Word 文件。没有密钥时，不会向任何 AI 服务发送内容。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Only one recognisable section heading was found."
@@ -7768,7 +7768,7 @@ msgstr "这些只有你能看到"
 
 #: src/features/homepage/faq.tsx
 msgid "Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it."
-msgstr "只有你，直到你分享为止。简历可以保持私密、通过公共链接发布或使用密码保护，并且您可以随时更改。删除您的帐户会同时删除您的简历。"
+msgstr "简历保存在你的账号下。设为公开后，拿到链接的人可以访问。你可以设置访问密码或改回私密，但已下载的副本无法收回。"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Onsite"
@@ -7931,7 +7931,7 @@ msgstr "组织"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Original page"
-msgstr "原页"
+msgstr "原始页面"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -8013,7 +8013,7 @@ msgstr "页面浏览量"
 #. Hero headline, line 4 of 4: “Everything / you’ve done, / on one / page.”
 #: src/features/homepage/hero.tsx
 msgid "page."
-msgstr "纸上。"
+msgstr "简历"
 
 #: src/features/resume/editor/design/style-groups.tsx
 msgid "Paper"
@@ -8102,7 +8102,7 @@ msgstr "粘贴职位链接。我们将保存招聘信息，以便检查、助理
 
 #: src/features/homepage/tailor.tsx
 msgid "Paste a job posting once. It feeds a tailored copy of your resume, a match score, a cover letter draft and a place to track the role."
-msgstr "只需粘贴一次职位公告，即可生成定制版简历、匹配分数、求职信草稿，以及追踪该职位的位置。"
+msgstr "粘贴职位描述，记录投递进度。连接 AI 服务后，还可以针对岗位调整简历、起草求职信。"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Paste a job posting…"
@@ -8135,7 +8135,7 @@ msgstr "在此粘贴完整的职位描述…"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "粘贴招聘信息以查看您的简历中已有哪些术语。"
+msgstr "先粘贴岗位要求，再选择 PDF，查看简历中已出现和未匹配的关键词。"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -8180,7 +8180,7 @@ msgstr "PDF 样式支持 CSS 的子集。旋转、虚线和点线边框以及某
 
 #: src/features/homepage/faq.tsx
 msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word （DOCX), Markdown 和 JSON。这 JSON 出口进口回到任何 Reactive Resume，包括您自己托管的数据，因此您的数据永远不会被锁定。"
+msgstr "支持 PDF、Word（DOCX）、Markdown 和 JSON。投递前先确认招聘方要求的格式。想保留一份可重新导入的备份，可以导出 JSON。"
 
 #: src/features/documents/documents-page.tsx
 msgid "PDF, Word or JSON. We'll build a resume from it."
@@ -8230,7 +8230,7 @@ msgstr "选择一个图标"
 
 #: src/features/homepage/design.tsx
 msgid "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
-msgstr "从 {templateCount} 款模板中选择，再设置字体、颜色和间距。文字内容保持不变，您可以随意尝试各种样式。"
+msgstr "从 {templateCount} 款模板中选择，再设置字体、颜色和间距。文字内容保持不变，你可以随意尝试各种样式。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
@@ -8338,7 +8338,7 @@ msgstr "职位发布来源"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Posting terms in your resume"
-msgstr "简历中的职位发布条款"
+msgstr "简历中出现的岗位关键词"
 
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
@@ -8372,7 +8372,7 @@ msgstr "练习"
 
 #: src/features/homepage/remember.tsx
 msgid "Practise · Your opening, about 40 seconds aloud"
-msgstr "练习 · 您的开场白，大声说约 40 秒"
+msgstr "练习 · 你的开场白，大声说约 40 秒"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Practise another question"
@@ -8632,7 +8632,7 @@ msgstr "在第一页顶部附近放一个纯文本的电子邮件地址。大多
 
 #: src/features/homepage/sections.tsx
 msgid "Put it all on <0>one page.</0>"
-msgstr "把所有内容放在<0>一页纸上。</0>"
+msgstr "从<0>第一份简历</0>开始"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Put the caret in a line to improve it"
@@ -8880,7 +8880,7 @@ msgstr "正在阅读您的笔记"
 #: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
-msgstr "读起来干净"
+msgstr "文字容易识别"
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Reads supported public job pages. No account needed."
@@ -9568,7 +9568,7 @@ msgstr "Sam，Fieldnote"
 
 #: src/features/homepage/remember.tsx
 msgid "Same you. Less starting over."
-msgstr "还是您，少些从头再来。"
+msgstr "还是你，少些从头再来。"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Sample resume added. Delete it anytime."
@@ -9924,7 +9924,7 @@ msgstr "章节标题"
 #: src/features/ats-checker/messages.ts
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "Sections"
-msgstr "各部分"
+msgstr "简历结构"
 
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "Sections · print order"
@@ -10031,7 +10031,7 @@ msgstr "仅当您按发送键时，才用您的密钥将此简历发送至 {prov
 
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
-msgstr "将此故事和已开启的事实发送到您的 AI 连接。没有连接时不会发送任何内容。"
+msgstr "将此故事和已开启的事实发送到你的 AI 连接。没有连接时不会发送任何内容。"
 
 #: src/features/assistant/conversation.tsx
 msgid "Sends your message and the posting to {provider} with your key, only when you press send."
@@ -10169,7 +10169,7 @@ msgstr "上线了符合 WCAG 2.1 AA 标准的结账流程。"
 
 #: src/features/homepage/hero.tsx
 msgid "Shipped checkout for iOS"
-msgstr "iOS 已发货结帐"
+msgstr "上线 iOS 结账功能"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -10585,7 +10585,7 @@ msgstr "语音"
 
 #: src/features/homepage/sections.tsx
 msgid "Speaks your language"
-msgstr "说您的语言"
+msgstr "多语言界面"
 
 #: src/features/ats-checker/messages.ts
 msgid "Spell the month, as in \"Mar 2022\"."
@@ -11005,7 +11005,7 @@ msgstr "标签..."
 #: src/features/homepage/header.tsx
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
-msgstr "适应职位描述"
+msgstr "匹配岗位"
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -11048,7 +11048,7 @@ msgstr "请讲讲一项让您自豪的工作。您在其中承担了什么角色
 
 #: src/features/homepage/prepare.tsx
 msgid "Tell me about a product improvement you led. What was your contribution, and how did you measure success?"
-msgstr "请讲讲一项您主导的产品改进。您的贡献是什么？您是如何衡量成功的？"
+msgstr "请讲讲一项你主导的产品改进。你的贡献是什么？你是如何衡量成功的？"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
@@ -11085,7 +11085,7 @@ msgstr "模板 × {templates}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Terms from the posting"
-msgstr "职位发布中的条款"
+msgstr "岗位关键词匹配"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Test"
@@ -11178,7 +11178,7 @@ msgstr "泰语"
 
 #: src/features/homepage/sections.tsx
 msgid "Thank you for keeping it free."
-msgstr "感谢您保持免费。"
+msgstr "感谢你保持免费。"
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
@@ -11222,11 +11222,11 @@ msgstr "无法生成 {label} 文件。再试一次，或者下载 PDF。"
 
 #: src/features/homepage/prepare.tsx
 msgid "The 13-point activation lift. Your Knowledge has the before and after."
-msgstr "激活率提升了 13 个百分点。您的知识库里有前后数据。"
+msgstr "激活率提升了 13 个百分点。你的知识库里有前后数据。"
 
 #: src/features/homepage/faq.tsx
 msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
-msgstr "该应用程序由志愿者翻译成 {languages} 语言，简历可以用任何语言编写，包括从右到左的脚本，如阿拉伯语和希伯来语。"
+msgstr "可以直接用英文填写简历。界面提供 {languages} 种语言，切换界面不会翻译已经填写的内容。中英文投递建议分别保存两个版本。"
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -11448,7 +11448,7 @@ msgstr "由于一个阻断性问题，分数被封顶：{0}"
 
 #: src/features/ats-checker/checker.tsx
 msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "分数反映了提取文本的可靠性，而不是您的机会。"
+msgstr "分数衡量文字提取的可靠性，无法预测面试机会。"
 
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
@@ -11516,7 +11516,7 @@ msgstr "他们寻找诸如经验、教育和技能等标题。"
 
 #: src/features/homepage/prepare.tsx
 msgid "They’ve confirmed your interview for today"
-msgstr "他们已确认您今天的面试"
+msgstr "他们已确认你今天的面试"
 
 #: src/features/career/shared.tsx
 msgid "Thinking"
@@ -11645,7 +11645,7 @@ msgstr "这封信将保留其收件人所写的内容。"
 
 #: src/features/ats-checker/report/report-view.tsx
 msgid "This measures how faithfully software can extract this file's text. It does not predict whether an application will be rejected, and no tool can. Your file was read in this browser and never uploaded."
-msgstr "这项指标衡量的是软件能多忠实地提取出这个文件中的文字。它不预测申请是否会被拒绝，也没有工具能做到。你的文件是在这个浏览器中读取的，从未上传。"
+msgstr "评分衡量文字提取的可靠性，无法预测投递结果。仅检测时，浏览器在本地读取文件。"
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "This month"
@@ -11873,7 +11873,7 @@ msgstr "翻译该应用程序"
 
 #: src/features/homepage/sections.tsx
 msgid "Translated into {languageCount} languages. Help translate it into yours."
-msgstr "已翻译成 {languageCount} 种语言。欢迎帮忙翻译成您的语言。"
+msgstr "提供 {languageCount} 种界面语言。切换界面语言不会自动翻译简历内容。"
 
 #: src/features/homepage/footer.tsx
 msgid "Translations"
@@ -11927,7 +11927,7 @@ msgstr "用这个再试一次"
 
 #: src/features/homepage/faq.tsx
 msgid "Try the ATS checker"
-msgstr "尝试 ATS 检查器"
+msgstr "检查 PDF 简历"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Try this opening"
@@ -12163,7 +12163,7 @@ msgstr "最长 2 分钟。说话时文字会实时显示。"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "最多 25 个 MB · 在浏览器中查看，从未上传"
+msgstr "最大 25 MB · 仅检测时，文件留在浏览器中"
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
@@ -12213,7 +12213,7 @@ msgstr "上传 .csv"
 
 #: src/features/ats-checker/checker.tsx
 msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "上传 PDF 并查看申请人跟踪系统提取的文本：缺少什么、有什么问题以及如何修复。免费，无需帐户。"
+msgstr "选择 PDF 简历，模拟招聘系统提取文字，检查遗漏和排版错乱。免费检测，无需登录。"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Upload picture"
@@ -12464,7 +12464,7 @@ msgstr "版本"
 
 #: src/features/ats-checker/messages.ts
 msgid "Very few words were recovered for a resume."
-msgstr "作为一份简历，能提取出的文字量非常少。"
+msgstr "提取出的简历文字较少。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
@@ -12685,7 +12685,7 @@ msgstr "它要求什么"
 
 #: src/features/ats-checker/checker.tsx
 msgid "What it checks"
-msgstr "它检查什么"
+msgstr "ATS 可读性评分怎么看？"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -12795,7 +12795,7 @@ msgstr "你的申请去向"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether a recruiter can reach you."
-msgstr "招聘人员是否能联系到你。"
+msgstr "邮箱、电话等信息能否提取。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether software can recover the words at all."
@@ -12803,19 +12803,19 @@ msgstr "软件是否能提取出文字内容。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the page geometry preserves reading order."
-msgstr "页面的几何结构是否保留了阅读顺序。"
+msgstr "分栏、表格是否打乱了文字顺序。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether the resume is segmented the way software expects."
-msgstr "简历的分段方式是否符合软件的预期。"
+msgstr "能否识别工作经历、教育背景和技能等标题。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Whether your timeline can be reconstructed."
-msgstr "你的时间线是否能够被还原出来。"
+msgstr "工作和教育经历的起止时间能否识别。"
 
 #: src/features/homepage/faq.tsx
 msgid "Which languages does it speak?"
-msgstr "它说哪几种语言？"
+msgstr "可以制作英文简历吗？"
 
 #: src/features/career/coach.tsx
 msgid "Which opportunities best match my priorities?"
@@ -12856,7 +12856,7 @@ msgstr "宽度"
 
 #: src/features/homepage/faq.tsx
 msgid "Will my resume get past applicant tracking systems?"
-msgstr "我的简历会通过申请人跟踪系统吗？"
+msgstr "如何检查招聘系统能否读懂简历？"
 
 #: src/features/homepage/remember.tsx
 msgid "Within a quarter, activation went from 31% to 44%."
@@ -12902,11 +12902,11 @@ msgstr "写信"
 
 #: src/features/homepage/remember.tsx
 msgid "Write a story once, with the facts behind it, and the coach uses it in 3 places. Switch a fact off and nothing leans on it."
-msgstr "故事只需写一次，附上背后的事实，教练就会在 3 个地方用到它。关闭某个事实，就不会再有内容依赖它。"
+msgstr "把一次项目经历和能核实的结果记在一起。使用 AI 辅导时，选择要提供的事实，准备不同岗位的面试回答。"
 
 #: src/features/homepage/write.tsx
 msgid "Write beside a live page. It saves as you type and keeps every version. Ask the assistant for a sharper line: it suggests, you decide."
-msgstr "在实时页面旁边撰写。输入时自动保存，并保留每个版本。让助手给出更好的措辞：它提建议，您来决定。"
+msgstr "边写边看排版，修改会自动保存。连接 AI 服务后可以查看措辞建议，再决定是否采用。"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Write down what they asked while it's fresh. The coach compares your answers with your stories."
@@ -12956,7 +12956,7 @@ msgstr "写下您的回答，或根据知识库起草一份。"
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/issues.ts
 msgid "Writing"
-msgstr "文案"
+msgstr "文字建议"
 
 #: src/features/career/coach-thread.tsx
 msgid "Writing an answer…"
@@ -12980,15 +12980,15 @@ msgstr "是的。每个功能都是免费的：所有 {templates} 模板、PDF �
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Every job you track gets its own workspace: check your fit against the posting, draft answers from stories you wrote once, get a short plan before the interview, practise out loud with feedback and debrief afterwards. When offers arrive, compare them side by side. The coaching uses your own AI key; the comparison doesn’t need one."
-msgstr "可以。您追踪的每个职位都有自己的工作区：对照职位公告检查匹配度，用写过一次的故事起草回答，在面试前获取简短计划，大声练习并获得反馈，事后进行复盘。收到录用通知时，可以并排比较。辅导使用您自己的 AI 密钥；比较功能则不需要。"
+msgstr "可以。在职位工作区整理项目经历、练习回答并记录复盘。AI 辅导需要自备服务商密钥，比较录用条件无需密钥。"
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "是的。导入 PDF、LinkedIn 数据导出、JSON Resume 文件或 Reactive Resume 导出，然后从中断处继续。设置 AI 提供商后，Word 文档也可以工作。"
+msgstr "可以导入 PDF、LinkedIn 导出数据、JSON Resume 或 Reactive Resume 文件。导入 Word 需要先配置 AI 服务。导入后请核对日期、分段和联系方式。"
 
 #: src/features/homepage/faq.tsx
 msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
-msgstr "是的。 Reactive Resume 在 MIT License 下开源，并作为 Docker 映像提供，因此它可以在您自己的服务器上运行，并具有您自己的数据库和存储。"
+msgstr "可以。本站基于 MIT 许可的开源项目 Reactive Resume。自行部署需要准备服务器、数据库和文件存储。"
 
 #: src/features/career/coach-thread.tsx
 msgid "Yesterday"
@@ -13042,7 +13042,7 @@ msgstr "你有未保存的更改，这些更改将会丢失。"
 
 #: src/features/homepage/prepare.tsx
 msgid "You partnered with engineering. How you led the work isn’t described yet."
-msgstr "您与工程团队合作。您如何主导这项工作尚未描述。"
+msgstr "你与工程团队合作。你如何主导这项工作尚未描述。"
 
 #: src/features/career/offers.tsx
 msgid "You said: “{said}” Ask before deciding."
@@ -13091,7 +13091,7 @@ msgstr "你正在使用访客账户"
 #. Hero headline, line 2 of 4: “Everything / you’ve done, / on one / page.”
 #: src/features/homepage/hero.tsx
 msgid "you’ve done,"
-msgstr "做过的一切，"
+msgstr "在线制作"
 
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
@@ -13224,11 +13224,11 @@ msgstr "您的知识库"
 
 #: src/features/homepage/remember.tsx
 msgid "Your Knowledge"
-msgstr "您的知识库"
+msgstr "你的知识库"
 
 #: src/features/homepage/prepare.tsx
 msgid "Your Knowledge doesn’t mention mentoring."
-msgstr "您的知识库中没有提到指导经历。"
+msgstr "你的知识库中没有提到指导经历。"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your lines are packed very tightly."
@@ -13268,7 +13268,7 @@ msgstr "您的笔记"
 
 #: src/features/homepage/prepare.tsx
 msgid "Your onboarding story"
-msgstr "您的新手引导故事"
+msgstr "你的新手引导故事"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Your opening"
@@ -13333,7 +13333,7 @@ msgstr "你的简历使用了“我”和“我的”这类词。"
 
 #: src/features/homepage/share.tsx
 msgid "Your resume, live at"
-msgstr "您的简历，居住地址"
+msgstr "简历分享链接示例"
 
 #: src/libs/error-message.ts
 msgid "Your selected font can't display some characters. They show as “?”. In Design, choose a font that has them."
@@ -13361,12 +13361,12 @@ msgstr "退出登录或会话结束后，你的内容将会丢失。创建账户
 
 #: src/features/homepage/sections.tsx
 msgid "Yours"
-msgstr "您的"
+msgstr "你的"
 
 #. placeholder {0}: templateNames[step] ?? ""
 #: src/features/homepage/design.tsx
 msgid "Yours · {0}"
-msgstr "您的简历 · {0}"
+msgstr "你的简历 · {0}"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Zoom"
@@ -13402,10 +13402,6 @@ msgid "Cookies, preferences, and service logs"
 msgstr "Cookie、偏好与服务日志"
 
 #: src/features/privacy/page.tsx
-msgid "If you configure an AI provider and use an AI feature, the content needed for that request is sent to the selected provider. Review that provider's data policy before using it. External documentation, donation, and community links lead to services with their own policies."
-msgstr "如果你配置 AI 服务商并使用 AI 功能，完成该请求所需的内容将发送给所选服务商。使用前请查看其数据政策。外部文档、捐赠和社区链接遵循各自服务的数据政策。"
-
-#: src/features/privacy/page.tsx
 msgid "Manage your data and contact us"
 msgstr "管理数据与联系我们"
 
@@ -13424,10 +13420,6 @@ msgstr "公开分享与导出"
 #: src/features/privacy/page.tsx
 msgid "Resend privacy policy"
 msgstr "查看 Resend 隐私政策"
-
-#: src/features/privacy/page.tsx
-msgid "This notice applies to this resume website and its account, resume, and email features."
-msgstr "本说明适用于本站的账号、简历与邮件功能。"
 
 #: src/features/privacy/page.tsx
 msgid "This service is operated as part of afeiii.com and is based on the open-source Reactive Resume project. It is hosted in Oracle Cloud's US West (Phoenix) region."
@@ -13450,10 +13442,6 @@ msgid "Who operates this service"
 msgstr "本站由谁维护"
 
 #: src/features/privacy/page.tsx
-msgid "You can edit and export your resumes and delete your account in account settings. If you need help accessing or deleting data, contact us. Operational backups, when present, may retain earlier copies until they are replaced."
-msgstr "你可以编辑、导出简历，并在账号设置中删除账号。如需访问或删除数据方面的帮助，请联系我们。若存在运行备份，其中的历史副本可能保留至备份更新。"
-
-#: src/features/privacy/page.tsx
 msgid "Your account name, username, email address, password hash, resume content, uploaded images, and saved application or cover-letter content are stored on our server and database to provide the features you use. Passwords are stored as hashes, not as readable text."
 msgstr "为提供你使用的功能，本站服务器和数据库会保存账号名称、用户名、邮箱、密码哈希、简历内容、上传图片，以及你保存的求职申请或求职信内容。密码以哈希形式保存，不保存可读明文。"
 
@@ -13463,7 +13451,7 @@ msgstr "<0>免费模板与 PDF 导出。</0><1/>在线编辑，随时保存。"
 
 
 msgid "Thirteen Month Resume is based on Reactive Resume. Write, design, save, and export your resume as a PDF."
-msgstr "十三月简历基于开源项目 Reactive Resume。编辑经历、设计版式、保存简历，免费导出 PDF。"
+msgstr "登录后选模板、填经历，实时预览，免费导出 PDF 或 Word。"
 
 
 msgid "Are resume templates and PDF downloads free?"
@@ -13471,7 +13459,7 @@ msgstr "简历模板和 PDF 导出免费吗？"
 
 
 msgid "All {templates} templates and PDF downloads are currently free. Optional AI services require a provider connection and may have their own charges."
-msgstr "目前全部 {templates} 个模板和 PDF 导出免费。可选 AI 功能需要连接服务商，相关服务可能收费。"
+msgstr "目前 {templates} 款模板都可以免费使用，导出 PDF 也免费。使用 AI 功能需要自行连接服务商，费用以服务商为准。"
 
 
 msgid "This website is based on Reactive Resume, an open-source project by Amruth Pillai and its contributors, licensed under the MIT License."
@@ -13494,11 +13482,6 @@ msgstr "重新验证"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
-msgid "privacy.updated20261014"
-msgstr "更新日期：2026 年 10 月 14 日"
-
-#. js-lingui-explicit-id
-#: src/features/privacy/page.tsx
 msgid "privacy.botProtection"
 msgstr "防止自动化滥用"
 
@@ -13517,3 +13500,129 @@ msgstr "Cloudflare 隐私政策"
 #: src/libs/seo.ts
 msgid "privacy.title"
 msgstr "隐私说明"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.updated20261222"
+msgstr "更新于 2026 年 12 月 22 日"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+#: src/libs/seo.ts
+msgid "privacy.overview"
+msgstr "ATS 检测在浏览器本地完成。导入编辑器后，简历内容会保存到账号。这里说明如何清理暂存文件、管理反馈和删除数据。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.checks"
+msgstr "检测 PDF 和导入简历有什么区别？"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.local"
+msgstr "仅使用 ATS 检测时，浏览器在本地读取 PDF、提取文字并比对职位描述。检测本身不会把文件或职位描述发到本站服务器，也不会在账号下创建简历。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.import"
+msgstr "选择“导入简历并编辑”后，浏览器会解析 PDF，把解析出的简历数据提交到服务器，保存在当前登录的账号下。已登录时会直接开始导入。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.pending"
+msgstr "如果尚未登录，原始 PDF 会暂存在当前浏览器的本站存储空间（IndexedDB）。通过注册或登录流程返回后，浏览器会读取并移除暂存副本，再自动导入。即使导入失败，暂存副本也可能已经移除，请保留原件。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.clear"
+msgstr "待导入文件有效期为 30 分钟。过期后不能再导入，下次打开检查器或登录返回时会清理过期副本。关闭标签页不会立即清除文件。使用共用设备时，可在检查器中点击“清除待导入文件”，或清除 resume.afeiii.com 的站点数据。清除站点数据可能让你退出登录，不会删除账号中的简历。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.checkerLink"
+msgstr "打开 ATS 简历检查器"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.saved"
+msgstr "在线编辑的简历会同步到账号，方便换设备后继续修改。退出登录或清除浏览记录不会删除这些账号数据。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.share"
+msgstr "如需停止分享，请在简历的分享设置中将可见性改为“私密”。从垃圾箱恢复简历后，请再次检查分享设置。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.feedbackHeading"
+msgstr "问题反馈与可选的匿名操作统计"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.feedback"
+msgstr "提交反馈时，表单会把问题类型、描述、选填的联系邮箱、站点和工具标识及请求编号发给 afeiii.com，用于排查、去重和回复。表单不会自动附上简历。请勿在描述中粘贴简历原文、密码或验证码。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.stats"
+msgstr "匿名操作统计默认关闭，可在反馈面板中开启或关闭，选择保存在当前浏览器。开启后，统计事件只包含站点、工具、操作编号及开始、成功、失败或下载等阶段，不包含文件名、简历原文或职位描述。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analytics"
+msgstr "公开页面访问统计"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analyticsBody"
+msgstr "首页、ATS 检查器和隐私说明页使用 Cloudflare Web Analytics 了解访问量和加载性能，不使用统计 Cookie。账号页、编辑器和公开简历页不直接加载这段脚本。页面访问统计与反馈面板中的匿名操作统计分开运行。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.analyticsLink"
+msgstr "查看十三月主站隐私说明"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.deleteOne"
+msgstr "在“文档”中打开简历菜单，选择“移至垃圾箱”。如果简历已锁定，请先“解锁”。在垃圾箱中可以选择“恢复”，或选择“立即删除”并确认。永久删除后无法恢复。移入垃圾箱超过 30 天的文档会进入可清理范围，实际清理时间可能更晚。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.deleteAll"
+msgstr "在“设置 → 账户 → 您的数据”中，可先用“导出所有内容”下载包含文档和求职申请的 ZIP 压缩包。如需删除整个账号，选择“删除账户”，按提示输入 delete 并确认。账号和关联记录会被永久删除，公开链接失效。系统也会尝试清理上传的文件。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.help"
+msgstr "删除账号不会清除浏览器中的待导入文件，也不会一并删除单独提交的反馈。若存在备份，历史副本可能保留至备份更新。如需查询或删除数据、处理已提交的反馈，请发邮件说明大致时间和事项，无需附上密码或完整简历。"
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.external"
+msgstr "配置并使用 AI 功能时，处理本次请求所需的内容会发送给你选择的服务商。使用前请先查看其数据政策。通过外部链接访问其他网站时，适用对方的隐私政策。"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.remove"
+msgstr "清除待导入文件"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.removed"
+msgstr "已清除待导入文件。"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.missing"
+msgstr "暂存文件已过期或被清除，请重新选择 PDF。"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.storage"
+msgstr "无法访问暂存文件，请检查浏览器存储权限，或先登录再导入。"
+
+#. js-lingui-explicit-id
+#: src/features/ats-checker/checker.tsx
+msgid "ats.waiting"
+msgstr "当前浏览器有待导入的 PDF，有效期为 30 分钟。清除后，所有待导入任务都会取消。"

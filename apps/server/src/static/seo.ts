@@ -3,8 +3,6 @@ import { templateSchema } from "@reactive-resume/schema/templates";
 import { sourceCodeUrl } from "@reactive-resume/utils/brand";
 import { getLocaleAlternates } from "@reactive-resume/utils/locale";
 
-const DOCS_URL = "https://docs.rxresu.me";
-
 type StaticSeoOptions = {
 	head?: boolean;
 };
@@ -30,7 +28,6 @@ export function handleRobots(options?: StaticSeoOptions) {
 		"Disallow: /.well-known",
 		"",
 		`Sitemap: ${baseUrl}/sitemap.xml`,
-		`Sitemap: ${DOCS_URL}/sitemap.xml`,
 		"",
 	].join("\n");
 
@@ -42,15 +39,17 @@ const sitemapPaths = ["/", "/ats-checker", "/privacy"];
 
 export function handleSitemap(options?: StaticSeoOptions) {
 	const baseUrl = appUrl();
-	// Each page lists its languages, so every `?locale=` address is discoverable without a sitemap entry of its own.
-	const urls = sitemapPaths.map((path) => {
-		const pageUrl = `${baseUrl}${path}`;
-		const alternates = getLocaleAlternates(pageUrl).map(
-			({ hreflang, href }) =>
-				`    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href.replaceAll("&", "&amp;")}"/>`,
-		);
-		return ["  <url>", `    <loc>${pageUrl}</loc>`, ...alternates, "  </url>"].join("\n");
-	});
+
+	const urls = sitemapPaths
+		.filter((path) => path !== "/" || !env.ROOT_RESUME_ID)
+		.map((path) => {
+			const pageUrl = `${baseUrl}${path}`;
+			const alternates = getLocaleAlternates(pageUrl).map(
+				({ hreflang, href }) =>
+					`    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href.replaceAll("&", "&amp;")}"/>`,
+			);
+			return ["  <url>", `    <loc>${pageUrl}</loc>`, ...alternates, "  </url>"].join("\n");
+		});
 	const body = [
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -67,43 +66,15 @@ export function handleSitemap(options?: StaticSeoOptions) {
 export function handleLlms(options?: StaticSeoOptions) {
 	const baseUrl = appUrl();
 	const body = [
-		"# Reactive Resume",
+		"# 十三月简历",
 		"",
-		`> Reactive Resume is a free and open-source resume builder. Write a resume in an editor beside a live page, pick one of ${templateSchema.options.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it. No ads, no tracking, no paid tier; it is funded by donations and released under the MIT License.`,
+		"> 在线制作中文简历，检查 PDF 的文字提取顺序，并对照职位描述核对关键词。",
 		"",
-		"## Product",
+		`- [在线简历制作](${baseUrl}/)：从 ${templateSchema.options.length} 款模板中选择版式，登录后可保存简历并导出 PDF 或 Word。`,
+		`- [ATS 简历检查器](${baseUrl}/ats-checker)：仅检测时，PDF 和职位描述在浏览器中处理。选择导入后，解析出的简历数据会保存到账号。`,
+		`- [隐私说明](${baseUrl}/privacy)：了解待导入文件暂存、公开页面访问统计、反馈和数据删除方式。`,
 		"",
-		`- [Homepage](${baseUrl}/): what Reactive Resume does, with answers to common questions.`,
-		`- [ATS checker](${baseUrl}/ats-checker): a free tool that shows the text applicant tracking systems extract from a resume PDF and what to fix. It runs in the browser; the file is never uploaded.`,
-		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
-		"",
-		"## Facts",
-		"",
-		"- Price: free, every feature. Optional donations through GitHub Sponsors and Open Collective.",
-		"- Export: PDF, Word (DOCX), Markdown and JSON.",
-		"- Import: PDF, LinkedIn data export, JSON Resume, Reactive Resume JSON; Word files with an AI provider.",
-		"- Sharing: private by default; a public link or a password-protected link, changeable at any time.",
-		"- AI: optional, with the user's own API key (OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama and others). Nothing is sent to an AI service without one.",
-		"- Also includes: cover letters, a job application tracker, version history, passkeys and two-factor authentication.",
-		"- Languages: the interface is translated into more than 50 languages by volunteers on Crowdin.",
-		"- Self-hosting: a Docker image, with PostgreSQL and local or S3-compatible storage.",
-		"",
-		"## Documentation",
-		"",
-		`- [Documentation](${DOCS_URL}): guides for using and self-hosting Reactive Resume.`,
-		`- [Documentation llms.txt](${DOCS_URL}/llms.txt)`,
-		`- [Self-hosting with Docker](${DOCS_URL}/self-hosting/docker)`,
-		`- [API reference](${DOCS_URL}/api-reference)`,
-		`- [OpenAPI specification](${baseUrl}/api/openapi/spec.json)`,
-		`- [Resume JSON schema](${baseUrl}/schema.json)`,
-		`- [MCP server guide](${DOCS_URL}/guides/using-the-mcp-server)`,
-		"",
-		"## Community",
-		"",
-		`- [Source code on GitHub](${sourceCodeUrl})`,
-		"- [Discord](https://discord.gg/aSyA5ZSxpb)",
-		"- [Subreddit](https://www.reddit.com/r/reactiveresume)",
-		"- [Translations on Crowdin](https://crowdin.com/project/reactive-resume)",
+		`本站基于 Reactive Resume 开发，遵循 MIT 许可证。[项目源码](${sourceCodeUrl})`,
 		"",
 	].join("\n");
 

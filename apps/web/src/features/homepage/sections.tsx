@@ -1,116 +1,125 @@
-import type { IconName } from "@reactive-resume/ui/components/icon";
-import type { CSSProperties } from "react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { feedbackUrl } from "@reactive-resume/utils/brand";
 import { localeSchema } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
 import { CtaLink, Doodle, labelClass } from "./ui";
-import { orpc } from "@/libs/orpc/client";
+import { templates } from "@/dialogs/resume/template/data";
 
-const crowdinUrl = "https://crowdin.com/project/reactive-resume";
-// The statistics service caches the totals for six hours.
-const statisticsStaleTime = 6 * 60 * 60 * 1000;
-// A fresh self-hosted install has a handful of users; a total that small reads as a joke, so it isn't shown.
-const smallestTotalShown = 100;
+const examples = [
+	{
+		template: templates.kakuna,
+		role: "应届生 · 实习申请",
+		text: "单栏布局紧凑，适合把教育经历和两个重点项目放在前面。没有正式工作经历，可以写一次课程设计，交代你负责的部分、交付物和验收方法。",
+	},
+	{
+		template: templates.lapras,
+		role: "程序员 · 社会招聘",
+		text: "单栏给项目描述留出完整行宽。先写最近一份工作，在对应项目里说明技术选型和结果。岗位要求 SQL 时，用一条查询优化经历说明你怎么用它。",
+	},
+	{
+		template: templates.azurill,
+		role: "设计 · 产品运营",
+		text: "左栏放工具、语言和作品集链接，主栏按时间写项目。投递前检查两栏的文字提取顺序。如果技能混进了项目描述，换成单栏再试。",
+	},
+];
 
-type RollingNumberProps = { value: number; roll: boolean; delay: number };
-
-/** A total whose digits roll up into place, one column per digit, in the locale's own digits. */
-function RollingNumber({ value, roll, delay }: RollingNumberProps) {
+export function ResumeGuide() {
 	const { i18n } = useLingui();
-	const text = i18n.number(value);
-	const digits = Array.from({ length: 10 }, (_, digit) => i18n.number(digit));
-
-	return (
-		<>
-			<span className="sr-only">{text}</span>
-			<span aria-hidden="true" dir="ltr" className="inline-flex">
-				{Array.from(text).map((character, index) => {
-					const digit = digits.indexOf(character);
-					return (
-						<span key={index} className="inline-block h-[1.15em] overflow-hidden">
-							<span
-								className="flex translate-y-[calc(var(--offset)*1.15em)] flex-col transition-transform duration-[2s] ease-[cubic-bezier(.2,.8,.2,1)] starting:translate-y-0"
-								style={
-									{
-										"--offset": roll ? -Math.max(0, digit) : 0,
-										transitionDelay: `${delay + index * 80}ms`,
-									} as CSSProperties
-								}
-							>
-								{digit === -1 ? (
-									<span className="h-[1.15em] leading-[1.15]">{character}</span>
-								) : (
-									digits.map((glyph) => (
-										<span key={glyph} className="h-[1.15em] leading-[1.15]">
-											{glyph}
-										</span>
-									))
-								)}
-							</span>
-						</span>
-					);
-				})}
-			</span>
-		</>
-	);
-}
-
-/** 08 Numbers: the live community totals, side by side, each figure over what it counts. */
-export function Numbers() {
-	const inView = useLanding((state) => state.numbersInView);
-	const { data } = useQuery(orpc.statistics.getTotals.queryOptions({ staleTime: statisticsStaleTime }));
-	const rows = [
-		{ label: t`People using it`, detail: t`writing, tailoring and sending`, value: data?.users },
-		{ label: t`Resumes created`, detail: t`and counting`, value: data?.resumes },
-	].filter((row) => row.value == null || row.value >= smallestTotalShown);
-	if (rows.length === 0) return null;
-
+	if (i18n.locale !== "zh-CN") return null;
 	return (
 		<section
-			data-scene={SCENE.numbers}
-			aria-labelledby="numbers-title"
-			className="relative mx-auto max-w-[1440px] px-(--gutter) pt-[20vh] pb-[14vh]"
+			id="guide"
+			data-scene={SCENE.guide}
+			aria-labelledby="guide-title"
+			className="relative mx-auto max-w-[1200px] scroll-mt-20 border-t border-line px-(--gutter) py-20 font-ui text-base leading-8 text-ink-2"
 		>
-			<h2 id="numbers-title" className={cn(labelClass, "text-ink-3")}>
-				{t`In good company`}
+			<h2 id="guide-title" className="text-3xl font-semibold text-balance text-ink sm:text-4xl">
+				从一份空白简历到第一次投递
 			</h2>
-			<dl
-				className="@container mt-8 grid border-t border-line min-[900px]:grid-cols-(--columns)"
-				style={{ "--columns": `repeat(${rows.length}, minmax(0, 1fr))`, "--count": rows.length } as CSSProperties}
-			>
-				{rows.map((row, index) => (
-					<div
-						key={row.label}
-						className="flex flex-col-reverse justify-end gap-7 border-b border-line py-[6vh] min-[900px]:border-e min-[900px]:border-b-0 min-[900px]:pe-8 min-[900px]:not-first:ps-8 min-[900px]:last:border-e-0 min-[1200px]:pe-12 min-[1200px]:not-first:ps-12"
-					>
-						<dt className="flex flex-col gap-2">
-							<span className={cn(labelClass, "text-ink-3")}>{row.label}</span>
-							<span className="font-display text-[clamp(18px,1.6vw,24px)] leading-[1.3] text-ink-2 italic">
-								{row.detail}
-							</span>
-						</dt>
-						<dd className="font-anybody text-[clamp(44px,14cqi,80px)] leading-none font-light tracking-[-.03em] text-ink tabular-nums min-[900px]:text-[clamp(40px,calc(15cqi/var(--count)),80px)]">
-							{row.value == null ? (
-								<span className="text-ink-3">
-									<span aria-hidden="true">—</span>
-									<span className="sr-only">{t`Loading the total`}</span>
-								</span>
-							) : (
-								<RollingNumber value={row.value} roll={inView} delay={index * 150} />
-							)}
-						</dd>
-					</div>
+			<p className="mt-5 max-w-[44em]">
+				打开
+				<a href="/dashboard" className="text-accent-text underline underline-offset-4">
+					简历工作台
+				</a>
+				，登录后新建简历，或导入已有文件。先填姓名、联系方式和求职方向，再选两段与岗位最相关的经历。编辑时对照预览检查分页，最后按招聘方要求导出
+				PDF 或 Word（DOCX）。
+			</p>
+			<h3 className="mt-12 text-2xl font-semibold text-ink">
+				{templateSchema.options.length} 款简历模板，先看哪一款？
+			</h3>
+			<p className="mt-3">
+				同一份内容可以切换模板。先按信息量选单栏或双栏，再调整字号和间距。点开缩略图可以查看版式大图。
+			</p>
+			<ul className="mt-6 grid gap-8 md:grid-cols-3">
+				{examples.map(({ template, role, text }) => (
+					<li key={template.name}>
+						<a href={template.imageUrl} target="_blank" rel="noopener noreferrer" className="group block">
+							<div className="flex justify-center rounded-xl border border-line bg-raised p-5">
+								<img
+									loading="lazy"
+									src={template.imageUrl}
+									alt={template.name + " 简历模板预览（新窗口）"}
+									className="h-56 max-w-full object-contain shadow-paper"
+								/>
+							</div>
+							<h4 className="mt-4 text-lg font-semibold text-ink group-hover:text-accent-text">
+								{template.name} · {role}
+							</h4>
+						</a>
+						<p className="mt-2">{text}</p>
+					</li>
 				))}
-			</dl>
-			<p className="border-t border-line pt-5 font-ui text-[13px] text-ink-3 max-[900px]:border-t-0">{t`Live totals, refreshed every 6 hours.`}</p>
+			</ul>
+			<div className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
+				<div>
+					<h3 className="text-2xl font-semibold text-ink">工作经历怎么写得具体？</h3>
+					<p className="mt-4">
+						以后台开发为例，先想清楚三个问题。哪里慢？你改了什么？用什么方法确认有效？下面是一组虚构示例。
+					</p>
+					<p className="mt-4 text-sm font-semibold text-ink-3">修改前</p>
+					<p>负责公司后台系统开发和日常维护。</p>
+					<p className="mt-4 text-sm font-semibold text-accent-text">修改后</p>
+					<blockquote className="mt-1 border-s-2 border-accent ps-4 text-ink">
+						排查订单列表加载慢的问题，合并逐条查询并补充组合索引。在相同数据量和筛选条件下，列表平均加载时间从 2.3
+						秒降到 0.8 秒。
+					</blockquote>
+					<p className="mt-4">
+						没有可靠的统计数据，也可以写清交付结果。例如，给客服增加按订单号批量查询的入口，替代原来逐单复制粘贴的操作。只写你能在面试中解释的细节。
+					</p>
+				</div>
+				<div>
+					<h3 className="text-2xl font-semibold text-ink">投递前，打开导出的文件看一遍</h3>
+					<h4 className="mt-4 font-semibold text-ink">一页放不下怎么办？</h4>
+					<p>
+						如果第二页只有几行，先删掉重复的技能描述和无关课程。保留两页时，把最近的岗位和代表项目放在第一页，避免标题留在页尾、内容跑到下一页。
+					</p>
+					<h4 className="mt-4 font-semibold text-ink">PDF 和 Word 选哪个？</h4>
+					<p>
+						招聘方有格式要求时按要求提交。想保留版式可以选 PDF，需要对方继续编辑就选
+						Word。中英文混排时，检查姓名、邮箱和项目链接是否换行或出现方框。
+					</p>
+					<h4 className="mt-4 font-semibold text-ink">招聘系统能读到哪些文字？</h4>
+					<p>
+						用
+						<a href="/ats-checker" className="text-accent-text underline underline-offset-4">
+							ATS 简历检查器
+						</a>
+						在浏览器里查看 PDF 提取结果，核对手机号、日期和段落顺序。分数只反映解析可读性，无法预测面试机会。
+					</p>
+					<p className="mt-4">
+						在线编辑的简历会保存在账号下。分享链接前请核对公开范围，详见
+						<a href="/privacy" className="text-accent-text underline underline-offset-4">
+							隐私说明
+						</a>
+						。
+					</p>
+				</div>
+			</div>
 		</section>
 	);
 }
@@ -139,7 +148,7 @@ const words = [
 export function Languages() {
 	const { i18n } = useLingui();
 	const languageCount = i18n.number(localeSchema.options.length - 1);
-	const near = useLanding((state) => state.activeScene >= SCENE.numbers && state.activeScene <= SCENE.support);
+	const near = useLanding((state) => state.activeScene >= SCENE.guide && state.activeScene <= SCENE.faq);
 	const reducedMotion = useLanding((state) => state.reducedMotion);
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
@@ -201,149 +210,8 @@ export function Languages() {
 				</button>
 			</div>
 			<p className="mt-3 max-w-[30em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-				<a
-					href={crowdinUrl}
-					className="text-accent-text italic underline underline-offset-[3px] transition-colors hover:text-accent-hover"
-				>
-					{t`Translated into ${languageCount} languages. Help translate it into yours.`}
-				</a>
+				{t`Translated into ${languageCount} languages. Help translate it into yours.`}
 			</p>
-		</section>
-	);
-}
-
-const pillLinkClass =
-	"flex h-10 items-center gap-2 rounded-full border border-line-2 px-3.5 font-medium font-ui text-ink text-sm transition-colors hover:bg-hover";
-const receiptButtonClass =
-	"flex h-[42px] items-center justify-between rounded-md px-3.5 font-semibold text-sm transition-colors";
-
-/** 10 Support: the case for donations, printed as a receipt that totals nothing. */
-export function Support() {
-	const { i18n } = useLingui();
-	// oxlint-disable-next-line react/purity -- The receipt shows the current calendar date on each render, including after midnight.
-	const receiptDate = new Date();
-	const nothing = i18n.number(0, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-	const templates = i18n.number(templateSchema.options.length);
-	const none = t({
-		message: "none",
-		comment: "Receipt line amount for something Reactive Resume doesn't have, e.g. ads.",
-	});
-	const lineItems = [
-		[t`Resume builder`, nothing],
-		[t`Templates × ${templates}`, nothing],
-		[t`Assistant (your key)`, nothing],
-		[t`Career coach (your key)`, nothing],
-		[t`Interview prep`, nothing],
-		[t`ATS checker`, nothing],
-		[t`Job tracker`, nothing],
-		[t`Cover letters`, nothing],
-		[t`Ads`, none],
-		[t`Tracking`, none],
-	] as const;
-	const pills: { href: string; icon: IconName; label: string }[] = [
-		{ href: crowdinUrl, icon: "translate", label: t`Translate the app` },
-		{ href: feedbackUrl, icon: "bug", label: t`Report a bug` },
-		{ href: "https://docs.rxresu.me/contributing/development", icon: "code", label: t`Contribute code` },
-	];
-
-	return (
-		<section
-			id="support"
-			data-scene={SCENE.support}
-			aria-labelledby="support-title"
-			className="relative mx-auto grid max-w-[1440px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-start gap-16 border-t border-line px-(--gutter) pt-[12vh] pb-[16vh]"
-		>
-			<Doodle
-				name="jar"
-				wipe="clamp(0, (var(--p) - .3) / .2, 1)"
-				className="start-[3vw] bottom-[4vh] w-[9vw] translate-y-[calc(var(--p)*-30px)] rotate-[4deg] max-[900px]:hidden"
-			/>
-
-			<div className="flex flex-col gap-[22px] pt-[4vh]">
-				<span className={cn(labelClass, "text-ink-3")}>{t`Support`}</span>
-				<h2
-					id="support-title"
-					className="font-anybody text-[clamp(48px,5.6vw,100px)] leading-[.98] font-light tracking-[-.03em] text-ink"
-				>
-					<Trans>
-						Keep it <em className="font-display font-normal text-accent-text italic">free.</em>
-					</Trans>
-				</h2>
-				<p className="max-w-[28em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-					{t`This website is based on Reactive Resume, an open-source project by Amruth Pillai and its contributors, licensed under the MIT License.`}
-				</p>
-				<ul className="flex flex-wrap gap-2">
-					{pills.map((pill) => (
-						<li key={pill.href}>
-							<a href={pill.href} className={pillLinkClass}>
-								<Icon name={pill.icon} size={18} className="text-ink-2" />
-								{pill.label}
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
-
-			<div className="flex w-[min(100%,400px)] flex-col items-center justify-self-center">
-				<div
-					aria-hidden="true"
-					className="relative z-2 h-[18px] w-[calc(100%+36px)] rounded-[9px] bg-ink shadow-[inset_0_-4px_0_oklch(0_0_0/.35),0_6px_14px_-6px_oklch(0_0_0/.4)]"
-				>
-					<span className="absolute inset-x-[18px] top-2 h-[3px] rounded-[2px] bg-[oklch(0_0_0/.6)]" />
-				</div>
-				<div className="-mx-3 -mt-[9px] box-content w-full overflow-hidden px-3 pb-10">
-					<div className="[transform:translateY(calc((1-clamp(0,var(--p)*1.7-.15,1))*-100%))] drop-shadow-[0_18px_24px_oklch(0.2_0.01_95/.22)] [transition:transform_.4s_linear]">
-						<div className="receipt-paper font-receipt bg-[#fdfcf8] px-[26px] pt-[30px] pb-[46px] text-[14px] leading-[1.75] font-medium text-[oklch(0.25_0.01_95)]">
-							<div className="mb-4 flex flex-col gap-0.5 text-center">
-								<b className="text-[18px] leading-[1.1] font-bold tracking-[-.01em]">REACTIVE RESUME</b>
-								<span className="text-[oklch(0.5_0.01_95)]">{t`A free and open-source resume builder`}</span>
-								<span className="text-[oklch(0.5_0.01_95)] uppercase">
-									{i18n.date(receiptDate, { day: "2-digit", month: "short", year: "numeric" })}
-								</span>
-							</div>
-							<dl className="grid grid-cols-[1fr_auto] gap-x-3.5 border-t-[1.5px] border-dashed border-[oklch(0.7_0.01_95)] pt-2.5">
-								{lineItems.map(([item, amount]) => (
-									<div key={item} className="contents">
-										<dt>{item}</dt>
-										<dd>{amount}</dd>
-									</div>
-								))}
-							</dl>
-							<p className="mt-2.5 flex justify-between border-t-[1.5px] border-dashed border-[oklch(0.7_0.01_95)] pt-2.5 text-base font-bold">
-								<span className="uppercase">{t`Total`}</span>
-								<span>{i18n.number(0, { style: "currency", currency: "USD" })}</span>
-							</p>
-							<p className="mt-2.5 border-t-[1.5px] border-dashed border-[oklch(0.7_0.01_95)] pt-3 text-[oklch(0.4_0.01_95)]">
-								{t`Hosting and development are paid for by people like you. Optional tip:`}
-							</p>
-							<div className="mt-2.5 flex flex-col gap-1.5">
-								<a
-									href="https://github.com/sponsors/AmruthPillai"
-									className={cn(
-										receiptButtonClass,
-										"bg-[oklch(0.22_0.01_95)] text-white hover:bg-[oklch(0.32_0.01_95)]",
-									)}
-								>
-									GitHub Sponsors
-									<Icon name="arrow-up-right" size={19} />
-								</a>
-								<a
-									href="https://opencollective.com/reactive-resume/donate"
-									className={cn(
-										receiptButtonClass,
-										"border border-[oklch(0.82_0.008_95)] text-[oklch(0.22_0.01_95)] hover:bg-[oklch(0.96_0.005_95)]",
-									)}
-								>
-									Open Collective
-									<Icon name="arrow-up-right" size={19} />
-								</a>
-							</div>
-							<div aria-hidden="true" className="receipt-barcode mx-auto mt-[18px] mb-1.5 h-11 w-[78%]" />
-							<p className="text-center text-[oklch(0.5_0.01_95)]">{t`Thank you for keeping it free.`}</p>
-						</div>
-					</div>
-				</div>
-			</div>
 		</section>
 	);
 }

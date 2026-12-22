@@ -80,8 +80,17 @@ export function tokenize(text: string): string[] {
  * or a line — "React. Node" is not the phrase "react node".
  */
 export function splitIntoRuns(text: string): string[] {
-	return text
+	// Keep compounds such as 数据分析 together, but separate requirements, list items and Latin skills.
+	const runs = /\p{Script=Han}/u.test(text)
+		? text
+				.replace(
+					/岗位要求|任职要求|要求|熟练使用|熟练掌握|熟悉|精通|掌握|具备|负责|进行|以及|并且|(?<!参)与|[和及或、。，；：]/g,
+					"\n",
+				)
+				.replace(/(?<=\p{Script=Han})\s*(?=[a-zA-Z])|(?<=[a-zA-Z0-9+#])\s*(?=\p{Script=Han})/gu, "\n")
+		: text;
+	return runs
 		.split(/[\n\r]+|(?<=[.!?;:])\s+|[•▪◦‣·|,()[\]{}]/)
 		.map((run) => run.trim())
-		.filter(Boolean);
+		.filter((run) => run && run !== "开发");
 }

@@ -10,21 +10,48 @@ export function PrivacyPage() {
 						<Trans id="privacy.title">Privacy Policy</Trans>
 					</h1>
 					<p className="text-sm text-ink-3">
-						<Trans id="privacy.updated20261014">Updated: October 14, 2026</Trans>
+						<Trans id="privacy.updated20261222">Updated December 22, 2026</Trans>
 					</p>
 					<p>
-						<Trans>This notice applies to this resume website and its account, resume, and email features.</Trans>
+						<Trans id="privacy.overview">
+							ATS checks run in your browser. Importing a resume saves its contents to your account. Learn how to clear
+							pending files, manage feedback and delete your data.
+						</Trans>
 					</p>
 				</header>
 				<section className="space-y-3">
-					<h2 className="text-xl font-semibold">访问统计 / Website analytics</h2>
+					<h2 className="text-xl font-semibold">
+						<Trans id="privacy.checks">Checking a PDF and importing it</Trans>
+					</h2>
 					<p>
-						公开首页与说明页使用 Cloudflare Web Analytics 了解访问与加载性能，不使用统计
-						Cookie，不采集简历内容或文件名；不直接在账号、编辑器或公开简历页面加载。Analytics is limited to public
-						marketing pages; resume and account data are not collected.
+						<Trans id="privacy.local">
+							The ATS checker reads the PDF and compares the job description in your browser. The check itself does not
+							send either to our server or create a resume in your account.
+						</Trans>
 					</p>
-					<a href="https://afeiii.com/privacy/" className="underline">
-						访问统计说明 / Analytics notice
+					<p>
+						<Trans id="privacy.import">
+							If you choose to import and edit, the browser parses the PDF and sends the resulting resume data to the
+							server for storage under the signed-in account. If you are already signed in, import starts immediately.
+						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.pending">
+							If you are signed out, the original PDF waits in this browser’s site storage (IndexedDB). Returning
+							through the sign-in or registration flow reads and removes that temporary copy, then starts the import
+							automatically. The copy may already be gone if import fails.
+						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.clear">
+							Pending files expire after 30 minutes. We discard expired copies when you next open the checker or return
+							to import. Closing a tab alone does not erase them. On shared devices, use Clear pending files in the
+							checker or clear site data for resume.afeiii.com. Clearing site data can sign you out but does not delete
+							saved resumes.
+						</Trans>
+					</p>
+					<a href="/ats-checker" className="underline">
+						<Trans id="privacy.checkerLink">Open the ATS checker</Trans>
 					</a>
 				</section>
 				<section className="space-y-3">
@@ -50,6 +77,12 @@ export function PrivacyPage() {
 						</Trans>
 					</p>
 					<p>
+						<Trans id="privacy.saved">
+							Edits to saved resumes are synced to your account so you can reopen them on another device. Signing out or
+							clearing browser history does not remove these records.
+						</Trans>
+					</p>
+					<p>
 						<Trans>
 							Only include information that you want to use in your resume. Avoid uploading identity documents,
 							passwords, or other unnecessary sensitive information.
@@ -67,6 +100,46 @@ export function PrivacyPage() {
 							recalled by changing visibility or deleting your account.
 						</Trans>
 					</p>
+					<p>
+						<Trans id="privacy.share">
+							To stop sharing, set the resume to Private in its sharing settings. Check visibility again after restoring
+							a resume from Trash.
+						</Trans>
+					</p>
+				</section>
+				<section className="space-y-3">
+					<h2 className="text-xl font-semibold">
+						<Trans id="privacy.feedbackHeading">Feedback and optional usage statistics</Trans>
+					</h2>
+					<p>
+						<Trans id="privacy.feedback">
+							When you submit feedback, the form sends the issue category, message, optional contact email, site and
+							tool identifiers and a request ID to afeiii.com to investigate and reply. It does not attach your resume.
+							Do not paste resume text, passwords or verification codes.
+						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.stats">
+							Anonymous usage statistics are off by default. The feedback panel lets you opt in or out for this browser.
+							Events contain site, tool, operation ID and stage, such as start, success, failure or download. They
+							exclude file names, resume text and job descriptions.
+						</Trans>
+					</p>
+				</section>
+				<section className="space-y-3">
+					<h2 className="text-xl font-semibold">
+						<Trans id="privacy.analytics">Public page analytics</Trans>
+					</h2>
+					<p>
+						<Trans id="privacy.analyticsBody">
+							Cloudflare Web Analytics measures visits and performance on the homepage, ATS checker and privacy notice
+							without analytics cookies. The site does not load this script directly on account, editor or public resume
+							pages. This is separate from optional usage statistics.
+						</Trans>
+					</p>
+					<a href="https://afeiii.com/privacy/" className="underline">
+						<Trans id="privacy.analyticsLink">Read the main site’s privacy notice</Trans>
+					</a>
 				</section>
 				<section className="space-y-3">
 					<h2 className="text-xl font-semibold">
@@ -125,10 +198,9 @@ export function PrivacyPage() {
 						<Trans>Optional AI and external services</Trans>
 					</h2>
 					<p>
-						<Trans>
-							If you configure an AI provider and use an AI feature, the content needed for that request is sent to the
-							selected provider. Review that provider's data policy before using it. External documentation, donation,
-							and community links lead to services with their own policies.
+						<Trans id="privacy.external">
+							If you configure and use an AI service, we send the content needed for your request to the selected
+							provider. Review its data policy first. External sites have their own privacy policies.
 						</Trans>
 					</p>
 				</section>
@@ -137,10 +209,25 @@ export function PrivacyPage() {
 						<Trans>Manage your data and contact us</Trans>
 					</h2>
 					<p>
-						<Trans>
-							You can edit and export your resumes and delete your account in account settings. If you need help
-							accessing or deleting data, contact us. Operational backups, when present, may retain earlier copies until
-							they are replaced.
+						<Trans id="privacy.deleteOne">
+							In Documents, open the resume menu and choose Move to Trash. Unlock it first if necessary. In Trash,
+							choose Restore or Delete now and confirm. Permanent deletion cannot be undone. Items in Trash for more
+							than 30 days are eligible for cleanup. Cleanup may happen later.
+						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.deleteAll">
+							In Settings → Account → Your data, use Export everything to download a ZIP of documents and applications.
+							To delete the account, choose Delete account, type delete and confirm. This permanently removes the
+							account and associated records and disables public links. The service also attempts to remove uploaded
+							files.
+						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.help">
+							Account deletion does not clear pending files in your browser or remove separately submitted feedback.
+							Backups may retain older copies until replaced. For help with access, deletion or feedback, email us with
+							the approximate submission time and a brief description. Do not send passwords or full resumes.
 						</Trans>
 					</p>
 					<a className="text-primary underline underline-offset-4" href={`mailto:${supportEmail}`}>

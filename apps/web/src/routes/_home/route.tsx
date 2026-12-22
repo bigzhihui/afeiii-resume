@@ -1,6 +1,9 @@
 import { Trans } from "@lingui/react/macro";
-import { createFileRoute, Outlet, useMatch } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation, useMatch } from "@tanstack/react-router";
+import { createPortal } from "react-dom";
+import { marketingSeo } from "@reactive-resume/utils/marketing";
 import { Header } from "./-sections/header";
+import { getHomepageMeta, getPrivacyMeta, getAtsCheckerMeta } from "@/libs/seo";
 
 export const Route = createFileRoute("/_home")({
 	component: RouteComponent,
@@ -22,7 +25,38 @@ function RouteComponent() {
 				</a>
 			)}
 			{!rootMatch && <Header />}
+			{(isHomepage || !rootMatch) && <MarketingHead />}
 			<Outlet />
 		</>
+	);
+}
+
+function MarketingHead() {
+	const { locale } = Route.useRouteContext();
+	const { pathname, searchStr } = useLocation();
+	if (pathname !== "/" && pathname !== "/ats-checker" && pathname !== "/privacy") return null;
+	const meta = pathname === "/" ? getHomepageMeta() : pathname === "/privacy" ? getPrivacyMeta() : getAtsCheckerMeta();
+	const { url, alternates, properties, names, json } = marketingSeo(
+		window.location.origin,
+		pathname,
+		locale,
+		new URLSearchParams(searchStr).get("locale"),
+		meta,
+	);
+	return createPortal(
+		<>
+			<link rel="canonical" href={url} />
+			{alternates.map(({ href, hreflang }) => (
+				<link key={hreflang} rel="alternate" hrefLang={hreflang} href={href} />
+			))}
+			{Object.entries(properties).map(([property, content]) => (
+				<meta key={property} property={property} content={content} />
+			))}
+			{Object.entries(names).map(([name, content]) => (
+				<meta key={name} name={name} content={content} />
+			))}
+			<script type="application/ld+json">{json}</script>
+		</>,
+		document.head,
 	);
 }

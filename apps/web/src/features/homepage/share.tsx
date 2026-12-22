@@ -4,12 +4,13 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
+import { appUrl } from "@reactive-resume/utils/brand";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE, useLanding } from "./scroll";
 import { Sheet } from "./sheet";
 import { Doodle, labelClass, TypedText } from "./ui";
 
-const ADDRESS = "rxresu.me/alex-morgan";
+const ADDRESS = new URL(appUrl).host + "/alex/design";
 const SLUG_START = ADDRESS.indexOf("/") + 1;
 
 /**
@@ -134,7 +135,7 @@ export function Share() {
 				</div>
 
 				<div className="absolute inset-x-(--gutter) top-1/2 flex -translate-y-1/2 flex-col items-center gap-[26px] text-center">
-					{/* The heading reads "Your resume, live at rxresu.me/…"; this label is its visible first half. */}
+					{/* The heading reads "Your resume, live at the sample URL"; this label is its visible first half. */}
 					<span
 						aria-hidden="true"
 						className={cn(labelClass, "tracking-[.1em] text-(--night-label) opacity-[clamp(0,var(--tu)*20,1)]")}
@@ -145,7 +146,7 @@ export function Share() {
 						id="share-title"
 						dir="ltr"
 						className={cn(
-							"font-anybody flex flex-wrap items-center justify-center text-[8vw] leading-[1.1] font-light tracking-[-.025em] text-(--night-ink) transition-opacity duration-300 min-[900px]:text-[clamp(34px,4.6vw,88px)]",
+							"font-anybody flex flex-wrap items-center justify-center text-[5.6vw] leading-[1.1] font-light tracking-[-.025em] text-(--night-ink) transition-opacity duration-300 min-[900px]:text-[clamp(28px,3.5vw,72px)]",
 							isPrivate && "opacity-40",
 						)}
 					>

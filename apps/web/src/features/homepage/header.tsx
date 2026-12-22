@@ -13,7 +13,7 @@ const getStoryScenes = () => [
 	{ scene: SCENE.tailor, label: t`Tailor` },
 	{ scene: SCENE.share, label: t`Share` },
 	{ scene: SCENE.prepare, label: t`Prepare` },
-	{ scene: SCENE.remember, label: t`Remember` },
+	{ scene: SCENE.remember, label: t`Knowledge` },
 ];
 
 export function LandingHeader() {

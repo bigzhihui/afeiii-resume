@@ -3,20 +3,16 @@ import type { CustomSectionType } from "@reactive-resume/schema/resume/data";
 import { check, failIf, hasNoText, skip } from "./helpers";
 import { THRESHOLDS } from "./thresholds";
 
-/**
- * Heading recognition works off an English alias list, so every check that asks "is there an
- * Experience section?" has to skip on a resume written in another language rather than assert
- * that a German resume has no work history.
- */
-function requiresEnglish(context: PdfCheckContext): boolean {
-	return context.semantics.quality.isEnglish;
+// Prefer recognized headings over PDF metadata, which may reflect the exporting browser.
+function hasChineseHeading(context: PdfCheckContext) {
+	return context.semantics.headings.some((h) => h.sectionType && /\p{Script=Han}/u.test(h.normalized));
 }
 
 const hasSection = (context: PdfCheckContext, type: CustomSectionType) => context.semantics.sectionTypes.includes(type);
 
 function guard(context: PdfCheckContext) {
 	if (hasNoText(context)) return skip("no-text");
-	if (!requiresEnglish(context)) return skip("not-english");
+	if (!context.semantics.quality.isEnglish && !hasChineseHeading(context)) return skip("not-english");
 	return null;
 }
 
@@ -96,6 +92,7 @@ export const sectionChecks: readonly PdfCheck[] = [
 		const blocked = guard(context);
 		if (blocked) return blocked;
 
+		if (hasChineseHeading(context)) return skip("not-applicable");
 		return failIf(context.semantics.roleLikeLineCount === 0, "NO_ROLE_LINES");
 	}),
 

@@ -31,8 +31,29 @@ function normalizeHeading(value: string): string {
 	return collapsed;
 }
 
+const chineseHeadings: [string, CustomSectionType][] = [
+	["工作经历", "experience"],
+	["工作经验", "experience"],
+	["实习经历", "experience"],
+	["实习经验", "experience"],
+	["教育经历", "education"],
+	["教育背景", "education"],
+	["项目经历", "projects"],
+	["项目经验", "projects"],
+	["技能", "skills"],
+	["专业技能", "skills"],
+	["技术栈", "skills"],
+	["技术技能", "skills"],
+	["个人简介", "summary"],
+	["自我评价", "summary"],
+	["获奖经历", "awards"],
+	["证书", "certifications"],
+	["语言能力", "languages"],
+	["志愿经历", "volunteer"],
+];
+
 const NORMALIZED_HEADINGS: ReadonlyMap<string, CustomSectionType> = new Map(
-	[...PDF_SECTION_HEADING_LOOKUP.entries()].map(([alias, type]) => [normalizeHeading(alias), type]),
+	[...PDF_SECTION_HEADING_LOOKUP.entries(), ...chineseHeadings].map(([alias, type]) => [normalizeHeading(alias), type]),
 );
 
 function uppercaseRatio(text: string): number {

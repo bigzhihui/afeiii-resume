@@ -388,7 +388,13 @@ export function buildExtractedDocument(raw: RawExtraction): ExtractedDocument {
 	const lines = pages.flatMap((page) => page.lines);
 
 	const fullText = pages.map((page) => page.lines.map((line) => line.text).join("\n")).join("\n\n");
-	const words = fullText.split(/\s+/).filter(Boolean);
+	const words =
+		/\p{Script=Han}/u.test(fullText) && typeof Intl.Segmenter === "function"
+			? Array.from(
+					new Intl.Segmenter("zh", { granularity: "word" }).segment(fullText),
+					(part) => part.isWordLike,
+				).filter(Boolean)
+			: fullText.split(/\s+/).filter(Boolean);
 
 	const fontRefs = new Set<string>();
 	const fontWeights = new Map<string, number>();

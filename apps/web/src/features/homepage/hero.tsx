@@ -249,8 +249,20 @@ export function Hero() {
 				<div className="absolute inset-x-(--gutter) bottom-[clamp(20px,4vh,40px)] z-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
 					<p className="max-w-full font-display text-base leading-[1.45] text-pretty text-ink-2 min-[900px]:max-w-[min(25em,calc(50vw-var(--pw)/2-5vw))] min-[900px]:text-[clamp(17px,1.3vw,20px)]">
 						{t`Thirteen Month Resume is based on Reactive Resume. Write, design, save, and export your resume as a PDF.`}
+						{i18n.locale === "zh-CN" && (
+							<a className="ms-2 text-accent-text underline underline-offset-4" href="#guide">
+								选模板，看示例
+							</a>
+						)}
 					</p>
-					<CtaLink size="hero" />
+					<div className="flex flex-wrap items-center gap-4">
+						<CtaLink size="hero" />
+						{i18n.locale === "zh-CN" && (
+							<a className="font-medium text-accent-text underline underline-offset-4" href="/ats-checker">
+								检查已有简历
+							</a>
+						)}
+					</div>
 				</div>
 			</div>
 		</section>

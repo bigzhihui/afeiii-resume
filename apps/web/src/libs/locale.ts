@@ -104,7 +104,7 @@ export function formatRelativeTime(value: Date | string, locale: string) {
 }
 
 export const getLocale = () => {
-	// A `?locale=` address (the homepage's hreflang alternates) picks the language and keeps it, like the switcher.
+	// A `?locale=` address picks the language and keeps it, like the switcher.
 	const requested = new URLSearchParams(window.location.search).get(storageKey);
 	if (isLocale(requested)) {
 		Cookies.set(storageKey, requested);
@@ -148,5 +148,9 @@ export const loadLocale = async (locale: string) => {
 export const changeLocale = (value: string | null) => {
 	if (!value || !isLocale(value)) return;
 	Cookies.set(storageKey, value);
-	window.location.reload();
+	const url = new URL(window.location.href);
+	if (url.searchParams.has(storageKey)) {
+		url.searchParams.delete(storageKey);
+		window.location.replace(url.href);
+	} else window.location.reload();
 };

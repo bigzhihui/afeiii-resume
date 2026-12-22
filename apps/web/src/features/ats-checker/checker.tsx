@@ -3,9 +3,10 @@ import type { AtsCheckResult } from "./run-ats-check";
 import type { PdfAtsReport, PdfCategory } from "@reactive-resume/resume/ats-pdf";
 import type { CSSProperties } from "react";
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Collapsible, CollapsibleContent } from "@reactive-resume/ui/components/collapsible";
 import { Icon } from "@reactive-resume/ui/components/icon";
@@ -15,7 +16,7 @@ import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { cn } from "@reactive-resume/utils/style";
 import { PdfPasswordRequiredError, PdfTooLargeError, PdfUnreadableError } from "./extract-client";
 import { getPdfCategoryDescription, getPdfCategoryLabel, getPdfFindingMessage } from "./messages";
-import { savePendingImport, takePendingImport } from "./pending-import";
+import { savePendingImport, collectPendingImports, clearPendingImports } from "./pending-import";
 import { runAtsCheck } from "./run-ats-check";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { ENTER_CLASS, POP_CLASS, stagger } from "@/libs/motion";
@@ -49,7 +50,7 @@ function describeError(error: unknown) {
 type AtsCheckerProps = {
 	signedIn: boolean;
 	/** Back from signing up with a file waiting to be imported. */
-	importPending: boolean;
+	importPending: string | undefined;
 };
 
 /**
@@ -100,22 +101,55 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 		}
 	};
 
+	const [pending, setPending] = useState(false);
+	const [notice, setNotice] = useState("");
+	const storageError = () =>
+		setNotice(
+			t({
+				id: "ats.storage",
+				message: "Cannot access temporary files. Check browser storage permissions or sign in before importing.",
+			}),
+		);
 	const fix = async (file: File) => {
 		if (signedIn) return importAndOpen(file);
-		await savePendingImport(file);
-		await navigate({ to: "/auth/register", search: { callbackURL: "/ats-checker?import=1" } });
+		try {
+			const id = await savePendingImport(file);
+			await navigate({ to: "/auth/register", search: { callbackURL: "/ats-checker?import=" + id } });
+		} catch {
+			storageError();
+		}
+	};
+	const clear = async () => {
+		try {
+			await clearPendingImports();
+			setPending(false);
+			setNotice(t({ id: "ats.removed", message: "Pending files cleared." }));
+		} catch {
+			storageError();
+		}
 	};
 
-	// Signed up (or in) with a file waiting: import it straight away.
-	const resumed = useRef(false);
+	const resumeImport = useEffectEvent(importAndOpen);
+	const resumed = useRef<string | null>(null);
 	useEffect(() => {
-		if (!signedIn || !importPending || resumed.current) return;
-		resumed.current = true;
-		void takePendingImport().then((file) => {
-			if (file) void importAndOpen(file);
-			else void navigate({ to: "/ats-checker", replace: true });
-		});
-	});
+		const id = signedIn ? importPending : undefined;
+		if (resumed.current === (id ?? "")) return;
+		resumed.current = id ?? "";
+		void collectPendingImports(id)
+			.then(({ file, remaining }) => {
+				setPending(remaining);
+				if (!id) return;
+				if (file) void resumeImport(file);
+				else
+					setNotice(
+						t({
+							id: "ats.missing",
+							message: "The temporary file expired or was cleared. Please select the PDF again.",
+						}),
+					);
+			})
+			.catch(storageError);
+	}, [signedIn, importPending]);
 
 	useEffect(() => () => abort.current?.abort(), []);
 
@@ -123,6 +157,23 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 	// containing block for the result's fixed mobile bar while it animates.
 	return (
 		<div key={state.name} className="transition-opacity duration-standard ease-enter starting:opacity-0">
+			{pending && (
+				<div className="mx-auto grid max-w-[640px] justify-items-start gap-2 px-4 pt-4 text-sm">
+					<p>
+						<Trans id="ats.waiting">
+							Pending PDFs in this browser expire after 30 minutes. Clear all of them to cancel pending imports.
+						</Trans>
+					</p>
+					<Button variant="secondary" onClick={() => void clear()}>
+						<Trans id="ats.remove">Clear pending files</Trans>
+					</Button>
+				</div>
+			)}
+			{notice && (
+				<p role="status" className="mx-auto max-w-[640px] px-4 pt-4">
+					{notice}
+				</p>
+			)}
 			{state.name === "importing" ? (
 				<p role="status" className="flex items-center justify-center gap-2 py-24 text-ink-2">
 					<Spinner decorative className="size-4" />
@@ -144,9 +195,9 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 	);
 }
 
-async function fetchSample() {
+async function fetchSample(url: string) {
 	try {
-		const res = await fetch(SAMPLE.url);
+		const res = await fetch(url);
 		return res.ok ? await res.blob() : null;
 	} catch {
 		return null;
@@ -167,10 +218,11 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 
 	const [sampleError, setSampleError] = useState<string>();
 
-	const sample = async () => {
+	const { i18n } = useLingui();
+	const sample = async (example = SAMPLE) => {
 		setSampleError(undefined);
-		const blob = await fetchSample();
-		if (blob) onFile(new File([blob], SAMPLE.name, { type: "application/pdf" }));
+		const blob = await fetchSample(example.url);
+		if (blob) onFile(new File([blob], example.name, { type: "application/pdf" }));
 		else setSampleError(t`Couldn't load the sample file. Try again.`);
 	};
 
@@ -218,9 +270,23 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 				<span className="text-sm text-ink-3">
 					<Trans>Up to 25 MB · checked in your browser, never uploaded</Trans>
 				</span>
-				<Button className="mt-1.5" onClick={() => void sample()}>
-					<Trans>Check a sample file</Trans>
-				</Button>
+				{i18n.locale === "zh-CN" ? (
+					<div className="mt-1.5 flex flex-wrap justify-center gap-2">
+						<Button onClick={() => void sample({ url: "/templates/pdf/ats-zh-text.pdf", name: "文字版示例.pdf" })}>
+							检测文字版示例
+						</Button>
+						<Button
+							variant="secondary"
+							onClick={() => void sample({ url: "/templates/pdf/ats-zh-image.pdf", name: "图片版示例.pdf" })}
+						>
+							检测图片版示例
+						</Button>
+					</div>
+				) : (
+					<Button className="mt-1.5" onClick={() => void sample()}>
+						<Trans>Check a sample file</Trans>
+					</Button>
+				)}
 				<input
 					ref={input}
 					type="file"
