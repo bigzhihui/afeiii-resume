@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
 // Validation-only copy. These route aliases are never published or served.
@@ -13,6 +13,9 @@ for (const page of ["home", "ats-checker", "privacy"]) {
 	if (pages.length < 55) throw Error(`Missing localized public pages: ${page}`);
 	await cp(directory, join(root, "__prerender", page), { recursive: true });
 }
+// Match the default public response for /#guide without counting the same prerender twice.
+await rename(join(root, "index.html"), join(root, "__prerender", "shell.html"));
+await rename(join(root, "__prerender", "home", "zh-CN.html"), join(root, "index.html"));
 const routes = await readFile("apps/web/src/routeTree.gen.ts", "utf8");
 const manifest = routes.match(/export interface FileRoutesByFullPath \{([\s\S]*?)\n\}/)?.[1];
 if (!manifest) throw Error("Missing generated route manifest");
