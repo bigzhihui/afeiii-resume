@@ -13498,8 +13498,8 @@ msgstr "Privacy Policy"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
-msgid "privacy.updated20261222"
-msgstr "Updated December 22, 2026"
+msgid "privacy.updated20261223"
+msgstr "Updated December 23, 2026"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
@@ -13571,6 +13571,16 @@ msgstr "Public page analytics"
 #: src/features/privacy/page.tsx
 msgid "privacy.analyticsBody"
 msgstr "Cloudflare Web Analytics measures visits and performance on the homepage, ATS checker and privacy notice without analytics cookies. The site does not load this script directly on account, editor or public resume pages. This is separate from optional usage statistics."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.advertising"
+msgstr "This site does not currently use Google AdSense. Enabling usage statistics does not give consent to advertising. Resume content and ATS results are not used for advertising."
+
+#. js-lingui-explicit-id
+#: src/features/privacy/page.tsx
+msgid "privacy.advertisingLink"
+msgstr "Advertising, cookies and choices (Chinese)"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx

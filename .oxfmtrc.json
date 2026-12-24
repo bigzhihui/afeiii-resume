@@ -34,6 +34,10 @@
 		"functions": ["clsx", "cva", "cn"]
 	},
 	"ignorePatterns": [
+		"CLAUDE.md",
+		"apps/web/public/engagement/catalog.json",
+		"apps/web/public/engagement/feedbackfin.css",
+		"apps/web/public/engagement/feedbackfin.js",
 		"apps/web/public/baidu_verify_codeva-z0otXKas6J.html",
 		"**/.turbo/**",
 		"**/.output/**",

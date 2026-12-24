@@ -55,7 +55,7 @@
 		"lint:fix": "oxlint --fix",
 		"lint:agent": "oxlint --deny-warnings --format=agent",
 		"format": "oxfmt --write",
-		"format:check": "oxfmt --check",
+		"format:check": "oxfmt --check && node --test tests/shared-assets.test.mjs",
 		"test:cloudflare": "node tooling/cloudflare/smoke.mjs"
 	},
 	"devDependencies": {

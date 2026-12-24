@@ -10,7 +10,7 @@ export function PrivacyPage() {
 						<Trans id="privacy.title">Privacy Policy</Trans>
 					</h1>
 					<p className="text-sm text-ink-3">
-						<Trans id="privacy.updated20261222">Updated December 22, 2026</Trans>
+						<Trans id="privacy.updated20261223">Updated December 23, 2026</Trans>
 					</p>
 					<p>
 						<Trans id="privacy.overview">
@@ -136,6 +136,17 @@ export function PrivacyPage() {
 							without analytics cookies. The site does not load this script directly on account, editor or public resume
 							pages. This is separate from optional usage statistics.
 						</Trans>
+					</p>
+					<p>
+						<Trans id="privacy.advertising">
+							This site does not currently use Google AdSense. Enabling usage statistics does not give consent to
+							advertising. Resume content and ATS results are not used for advertising.
+						</Trans>
+					</p>
+					<p>
+						<a href="https://afeiii.com/privacy/#advertising" className="underline">
+							<Trans id="privacy.advertisingLink">Advertising, cookies and choices (Chinese)</Trans>
+						</a>
 					</p>
 					<a href="https://afeiii.com/privacy/" className="underline">
 						<Trans id="privacy.analyticsLink">Read the main site’s privacy notice</Trans>
