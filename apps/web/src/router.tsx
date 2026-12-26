@@ -2,6 +2,7 @@ import { createRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "./components/layout/error-screen";
 import { LoadingScreen } from "./components/layout/loading-screen";
 import { NotFoundScreen } from "./components/layout/not-found-screen";
+import { usageEvent } from "./lib/afeiii-usage";
 import { orpc } from "./libs/orpc/client";
 import { getQueryClient } from "./libs/query/client";
 import { loadRootContext } from "./libs/root-context";
@@ -33,6 +34,11 @@ export const getRouter = async () => {
 		defaultPendingComponent: LoadingScreen,
 		defaultNotFoundComponent: NotFoundScreen,
 		context: { orpc, queryClient, theme, locale, session, flags },
+	});
+
+	// Only signal completed path changes. Private route data never leaves the router.
+	router.subscribe("onResolved", ({ fromLocation, pathChanged }) => {
+		if (fromLocation && pathChanged) usageEvent("entry");
 	});
 
 	return router;
