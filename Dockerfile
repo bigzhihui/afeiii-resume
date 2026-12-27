@@ -30,6 +30,10 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \
 COPY --from=pruner /app/out/full/ ./
 RUN rm -rf apps/web/dist apps/web/dist-prerender apps/server/dist && pnpm turbo run build --filter=web --filter=server --force
 
+# Stamp the final HTML after Turbo so release metadata never depends on its task cache.
+ARG REVISION
+RUN cd apps/web && node version-assets.mjs --stamp dist dist-prerender
+
 FROM base AS runtime-pruner
 COPY . .
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \

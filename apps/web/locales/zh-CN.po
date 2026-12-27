@@ -13565,7 +13565,7 @@ msgstr "提交反馈时，表单会把问题类型、描述、选填的联系邮
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
 msgid "privacy.stats"
-msgstr "匿名操作统计默认关闭，可在反馈面板中开启或关闭，选择保存在当前浏览器。开启后，统计事件只包含站点、工具、操作编号及开始、成功、失败或下载等阶段，不包含文件名、简历原文或职位描述。"
+msgstr "匿名操作统计默认关闭，可在反馈面板中开启或关闭，选择保存在当前浏览器。开启后，只发送站点、工具、操作编号和操作阶段。统计指南跳转、自选文件的本地 ATS 检查、导出结果和触发下载，不包含评分、文件名、简历原文或职位描述。"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx

@@ -18,6 +18,7 @@ import { PdfPasswordRequiredError, PdfTooLargeError, PdfUnreadableError } from "
 import { getPdfCategoryDescription, getPdfCategoryLabel, getPdfFindingMessage } from "./messages";
 import { savePendingImport, collectPendingImports, clearPendingImports } from "./pending-import";
 import { runAtsCheck } from "./run-ats-check";
+import { usageOperation } from "@/lib/afeiii-usage";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { ENTER_CLASS, POP_CLASS, stagger } from "@/libs/motion";
 import { client } from "@/libs/orpc/client";
@@ -63,10 +64,11 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 	const [posting, setPosting] = useState("");
 	const abort = useRef<AbortController | null>(null);
 
-	const check = async (file: File) => {
+	const check = async (file: File, example = false) => {
 		abort.current?.abort();
 		const controller = new AbortController();
 		abort.current = controller;
+		const usage = example ? undefined : usageOperation("ats-checker");
 		setState({ name: "busy", file, step: 0 });
 		try {
 			const result = await runAtsCheck(file, {
@@ -76,8 +78,11 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 			});
 			if (controller.signal.aborted) return;
 			setState({ name: "done", file, result });
+			usage?.success();
 		} catch (error) {
-			if (!controller.signal.aborted) setState({ name: "idle", error: describeError(error) });
+			if (controller.signal.aborted) return;
+			usage?.failure();
+			setState({ name: "idle", error: describeError(error) });
 		}
 	};
 
@@ -189,7 +194,7 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 					onReset={() => setState({ name: "idle" })}
 				/>
 			) : (
-				<Idle error={state.error} posting={posting} onPosting={setPosting} onFile={(file) => void check(file)} />
+				<Idle error={state.error} posting={posting} onPosting={setPosting} onFile={check} />
 			)}
 		</div>
 	);
@@ -208,7 +213,7 @@ type IdleProps = {
 	error?: string | undefined;
 	posting: string;
 	onPosting: (value: string) => void;
-	onFile: (file: File) => void;
+	onFile: (file: File, example?: boolean) => void;
 };
 
 function Idle({ error, posting, onPosting, onFile }: IdleProps) {
@@ -222,7 +227,7 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 	const sample = async (example = SAMPLE) => {
 		setSampleError(undefined);
 		const blob = await fetchSample(example.url);
-		if (blob) onFile(new File([blob], example.name, { type: "application/pdf" }));
+		if (blob) onFile(new File([blob], example.name, { type: "application/pdf" }), true);
 		else setSampleError(t`Couldn't load the sample file. Try again.`);
 	};
 

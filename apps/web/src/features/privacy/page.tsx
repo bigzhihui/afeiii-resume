@@ -122,8 +122,9 @@ export function PrivacyPage() {
 					<p>
 						<Trans id="privacy.stats">
 							Anonymous usage statistics are off by default. The feedback panel lets you opt in or out for this browser.
-							Events contain site, tool, operation ID and stage, such as start, success, failure or download. They
-							exclude file names, resume text and job descriptions.
+							Events contain site, tool, operation ID and stage. We count guide clicks, local ATS checks on your own
+							files, export results and download requests. We exclude scores, file names, resume text and job
+							descriptions.
 						</Trans>
 					</p>
 				</section>
