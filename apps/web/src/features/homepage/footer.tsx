@@ -6,6 +6,8 @@ import { appName, sourceCodeUrl, supportEmail, feedbackUrl } from "@reactive-res
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
 import { labelClass } from "./ui";
+import { SiteNavigation } from "@/components/layout/site-navigation";
+import links from "@/lib/afeiii-links.json";
 
 const licenseUrl = sourceCodeUrl.replace("/tree/", "/blob/") + "/LICENSE";
 const linkClass = "text-ink transition-colors hover:text-accent-text";
@@ -43,7 +45,7 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		id: "legal",
 		title: t`Legal`,
 		links: [
-			{ label: t`Privacy policy`, href: "/privacy" },
+			{ label: t`Privacy policy`, href: links.privacy },
 			{ label: t`MIT License`, href: licenseUrl },
 		],
 	},
@@ -68,54 +70,7 @@ function FooterLinkItem({ link }: { link: FooterLink }): ReactNode {
 export function LandingFooter() {
 	return (
 		<footer data-scene={SCENE.footer} className="relative overflow-hidden border-t border-line">
-			<nav
-				aria-label="十三月工具导航"
-				className="mx-auto flex max-w-[1440px] flex-wrap gap-x-6 gap-y-3 px-(--gutter) pt-8 font-ui text-sm"
-			>
-				<a
-					href="https://afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
-					十三月主站
-				</a>
-				<a
-					href="https://tools.afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
-					开发工具
-				</a>
-				<a
-					href="https://pdf.afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
-					PDF 工具
-				</a>
-				<a href="#top" className="text-ink-3 hover:text-accent-text">
-					在线简历
-				</a>
-				<a
-					href="https://check.afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
-					网站检测
-				</a>
-				<a
-					href="https://convert.afeiii.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-ink-3 hover:text-accent-text"
-				>
-					格式转换
-				</a>
-			</nav>
+			<SiteNavigation path="/" />
 			<div className="mx-auto grid max-w-[1440px] grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-x-8 gap-y-10 px-(--gutter) pt-16">
 				<div className="col-span-2 flex min-w-0 flex-col gap-3.5">
 					<img

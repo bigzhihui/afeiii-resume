@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import { supportEmail } from "@reactive-resume/utils/brand";
+import { SiteNavigation } from "@/components/layout/site-navigation";
+import { advertising, portalPrivacy, supportEmail } from "@/lib/afeiii-links.json";
 
 export function PrivacyPage() {
 	return (
@@ -144,11 +145,11 @@ export function PrivacyPage() {
 						</Trans>
 					</p>
 					<p>
-						<a href="https://afeiii.com/privacy/#advertising" className="underline">
+						<a href={advertising} className="underline">
 							<Trans id="privacy.advertisingLink">Advertising, cookies and choices (Chinese)</Trans>
 						</a>
 					</p>
-					<a href="https://afeiii.com/privacy/" className="underline">
+					<a href={portalPrivacy} className="underline">
 						<Trans id="privacy.analyticsLink">Read the main site’s privacy notice</Trans>
 					</a>
 				</section>
@@ -247,7 +248,10 @@ export function PrivacyPage() {
 				</section>
 			</main>
 			<footer className="border-t border-line px-5 py-8 text-center text-sm text-ink-3">
-				<a href="/">十三月简历</a> · <a href={`mailto:${supportEmail}`}>{supportEmail}</a> · Reactive Resume / MIT
+				<div className="mx-auto mb-6 max-w-3xl">
+					<SiteNavigation path="/privacy" />
+				</div>
+				十三月简历 · <a href={`mailto:${supportEmail}`}>{supportEmail}</a> · Reactive Resume / MIT
 			</footer>
 		</>
 	);

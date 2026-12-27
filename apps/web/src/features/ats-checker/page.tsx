@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { AtsChecker } from "./checker";
+import { SiteNavigation } from "@/components/layout/site-navigation";
+import links from "@/lib/afeiii-links.json";
 
 type AtsCheckerPageProps = { signedIn: boolean; importPending: string | undefined };
 
@@ -14,6 +16,9 @@ export function AtsCheckerPage({ signedIn, importPending }: AtsCheckerPageProps)
 		<main id="main-content" className="min-h-svh bg-bg pt-20">
 			<AtsChecker signedIn={signedIn} importPending={importPending} />
 			{i18n.locale === "zh-CN" && <CheckGuide />}
+			<footer className="mx-auto max-w-4xl pb-12">
+				<SiteNavigation path="/ats-checker" />
+			</footer>
 		</main>
 	);
 }
@@ -106,7 +111,7 @@ function CheckGuide() {
 					30 分钟，过期副本会在下次进入检查器时清理。若中途放弃，可回到本页清除待导入文件。
 				</p>
 				<p>
-					导入时解析出的简历内容会保存到账号。可查看<a href="/privacy">隐私说明</a>，或回到
+					导入时解析出的简历内容会保存到账号。可查看<a href={links.privacy}>隐私说明</a>，或回到
 					<a href="/">十三月简历首页</a>新建简历。
 				</p>
 			</section>
