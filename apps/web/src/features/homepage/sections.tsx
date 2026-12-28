@@ -39,42 +39,50 @@ export function ResumeGuide() {
 			className="relative mx-auto max-w-[1200px] scroll-mt-20 border-t border-line px-(--gutter) py-20 font-ui text-base leading-8 text-ink-2"
 		>
 			<h2 id="guide-title" className="text-3xl font-semibold text-balance text-ink sm:text-4xl">
-				从一份空白简历到第一次投递
+				简历模板怎么选？先看这三份完整样例
 			</h2>
 			<p className="mt-5 max-w-[44em]">
-				打开
-				<a href="/dashboard" className="text-accent-text underline underline-offset-4">
-					简历工作台
-				</a>
-				，登录后新建简历，或导入已有文件。先填姓名、联系方式和求职方向，再选两段与岗位最相关的经历。编辑时对照预览检查分页，最后按招聘方要求导出
-				PDF 或 Word（DOCX）。
-			</p>
-			<h3 className="mt-12 text-2xl font-semibold text-ink">
-				{templateSchema.options.length} 款简历模板，先看哪一款？
-			</h3>
-			<p className="mt-3">
-				同一份内容可以切换模板。先按信息量选单栏或双栏，再调整字号和间距。点开缩略图可以查看版式大图。
+				编辑器里有 {templateSchema.options.length} 款模板。点击下方缩略图，在新窗口打开英文示例 PDF，无需登录。
+				除了看第一页，也留意一段经历跨页时，下一页能不能看出它属于哪家公司。
 			</p>
 			<ul className="mt-6 grid gap-8 md:grid-cols-3">
 				{examples.map(({ template, role, text }) => (
 					<li key={template.name}>
-						<a href={template.imageUrl} target="_blank" rel="noopener noreferrer" className="group block">
+						<a
+							href={"/templates/pdf/" + template.name.toLowerCase() + ".pdf"}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="group block"
+						>
 							<div className="flex justify-center rounded-xl border border-line bg-raised p-5">
 								<img
 									loading="lazy"
 									src={template.imageUrl}
-									alt={template.name + " 简历模板预览（新窗口）"}
+									alt={template.name + " 简历模板 PDF 预览（新窗口）"}
 									className="h-56 max-w-full object-contain shadow-paper"
 								/>
 							</div>
-							<h4 className="mt-4 text-lg font-semibold text-ink group-hover:text-accent-text">
+							<h3 className="mt-4 text-lg font-semibold text-ink group-hover:text-accent-text">
 								{template.name} · {role}
-							</h4>
+							</h3>
 						</a>
 						<p className="mt-2">{text}</p>
 					</li>
 				))}
 			</ul>
+			<div className="mt-10 max-w-[44em]">
+				<h3 className="text-2xl font-semibold text-ink">看中了模板，怎么换成自己的内容？</h3>
+				<p className="mt-3">
+					记下模板名，登录后进入
+					<a href="/dashboard" className="text-accent-text underline underline-offset-4">
+						简历工作台
+					</a>
+					。第一次使用可以选“新建空白简历”，也可以选“使用示例简历”先看排版。打开编辑器后，在“模板”里选同名版式。
+				</p>
+				<p className="mt-3">
+					用自己的姓名、联系方式和经历替换示例，删除没用到的栏目。导出后重新打开文件，核对邮箱、分页和最后一行。
+				</p>
+			</div>
 			<div className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
 				<div>
 					<h3 className="text-2xl font-semibold text-ink">工作经历怎么写得具体？</h3>
@@ -109,7 +117,8 @@ export function ResumeGuide() {
 						<a href="/ats-checker" className="text-accent-text underline underline-offset-4">
 							ATS 简历检查器
 						</a>
-						在浏览器里查看 PDF 提取结果，核对手机号、日期和段落顺序。分数只反映解析可读性，无法预测面试机会。
+						免登录检查
+						PDF。先点“检测文字版示例”看报告，再用自己的文件核对手机号、日期和段落顺序。基础检查在浏览器中完成，分数只反映可读性。
 					</p>
 					<p className="mt-4">
 						在线编辑的简历会保存在账号下。分享链接前请核对公开范围，详见

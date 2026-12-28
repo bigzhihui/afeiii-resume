@@ -1,9 +1,9 @@
 // Deployment identity. Keep upstream credits and persisted protocol identifiers separate.
 export const appName = "十三月简历";
 export const appUrl = "https://resume.afeiii.com";
-export const appTitle = `${appName} — 免费在线简历制作与模板选择，支持 PDF 和 Word 导出`;
+export const appTitle = `${appName} — 免费在线简历制作，预览简历模板并导出 PDF 或 Word`;
 export const appDescription =
-	"按应届生、技术和运营岗位挑选简历模板，参考工作经历示例，在线编辑并免费导出 PDF 或 Word。已有 PDF 简历也可以免登录检查文字和阅读顺序。";
+	"对照应届生、程序员和运营岗位的简历模板，查看完整 PDF 样例。登录后可在线编辑、保存并免费导出 PDF 或 Word。已有简历可免登录检查 PDF 文字顺序和岗位关键词。";
 export const repositoryUrl = "https://github.com/bigzhihui/afeiii-resume";
 export const sourceCodeUrl = `${repositoryUrl}/tree/brand/thirteen-month-v6`;
 export const supportEmail = "support@afeiii.com";

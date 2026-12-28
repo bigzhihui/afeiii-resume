@@ -251,7 +251,7 @@ export function Hero() {
 						{t`Thirteen Month Resume is based on Reactive Resume. Write, design, save, and export your resume as a PDF.`}
 						{i18n.locale === "zh-CN" && (
 							<a className="ms-2 text-accent-text underline underline-offset-4" href="#guide">
-								选模板，看示例
+								预览简历模板
 							</a>
 						)}
 					</p>
@@ -259,7 +259,7 @@ export function Hero() {
 						<CtaLink size="hero" />
 						{i18n.locale === "zh-CN" && (
 							<a className="font-medium text-accent-text underline underline-offset-4" href="/ats-checker">
-								检查已有简历
+								免登录检查 PDF
 							</a>
 						)}
 					</div>

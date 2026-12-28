@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { appName, sourceCodeUrl, supportEmail, feedbackUrl } from "@reactive-resume/utils/brand";
@@ -14,12 +15,12 @@ const linkClass = "text-ink transition-colors hover:text-accent-text";
 
 type FooterLink = { label: string; href: string } | { label: string; to: "/ats-checker" | "/dashboard" };
 
-const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
+const getColumns = (locale: string): { id: string; title: string; links: FooterLink[] }[] => [
 	{
 		id: "product",
 		title: t`Product`,
 		links: [
-			{ label: t`Templates`, href: "#design" },
+			{ label: t`Templates`, href: locale === "zh-CN" ? "#guide" : "#design" },
 			{ label: t`Features`, href: "#write" },
 			{ label: t`ATS checker`, to: "/ats-checker" },
 			{ label: t`Get started`, to: "/dashboard" },
@@ -68,6 +69,7 @@ function FooterLinkItem({ link }: { link: FooterLink }): ReactNode {
 
 /** 13 Footer, ending on the wordmark rising into view, cropped by the page's edge. */
 export function LandingFooter() {
+	const { i18n } = useLingui();
 	return (
 		<footer data-scene={SCENE.footer} className="relative overflow-hidden border-t border-line">
 			<SiteNavigation path="/" />
@@ -106,7 +108,7 @@ export function LandingFooter() {
 					</div>
 				</div>
 
-				{getColumns().map((column) => (
+				{getColumns(i18n.locale).map((column) => (
 					<nav
 						key={column.id}
 						aria-labelledby={`footer-${column.id}`}
