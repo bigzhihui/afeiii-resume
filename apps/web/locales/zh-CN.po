@@ -13503,8 +13503,8 @@ msgstr "隐私说明"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
-msgid "privacy.updated20261227"
-msgstr "更新于 2026 年 12 月 27 日"
+msgid "privacy.updated20261228"
+msgstr "更新于 2026 年 12 月 28 日"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
@@ -13565,7 +13565,7 @@ msgstr "提交反馈时，表单会把问题类型、描述、选填的联系邮
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
 msgid "privacy.stats"
-msgstr "匿名操作统计默认关闭，可在反馈面板中开启或关闭，选择保存在当前浏览器。开启后，只发送站点、工具、操作编号和操作阶段。统计指南跳转、自选文件的本地 ATS 检查、导出结果和触发下载，不包含评分、文件名、简历原文或职位描述。"
+msgstr "你可以在「隐私偏好」或「反馈问题」中更改本站的统计设置，选择仅保存在当前浏览器。开启后，只发送站点、工具、操作编号和操作阶段。统计指南跳转、自选文件的本地 ATS 检查、导出结果和触发下载，不包含评分、文件名、简历原文或职位描述。"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
@@ -13575,7 +13575,7 @@ msgstr "公开页面访问统计"
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
 msgid "privacy.analyticsBody"
-msgstr "同意本站统计后，首页、ATS 检查器和隐私说明页才会加载 Cloudflare Web Analytics，了解访问量和加载性能，不使用统计 Cookie。账号页、编辑器和公开简历页不直接加载这段脚本。访问统计与匿名操作统计共用反馈面板中的一个开关，默认关闭，可随时撤回。启用 DNT 或 GPC 时两种统计均关闭。"
+msgstr "同意本站统计后，首页、ATS 检查器和隐私说明页才会加载 Cloudflare Web Analytics，了解访问量和加载性能，不使用统计 Cookie。账号页、编辑器和公开简历页不直接加载这段脚本。访问统计与匿名操作统计共用同一个开关，默认关闭。两个入口的设置同步生效，可随时撤回。启用 DNT 或 GPC 时两种统计均关闭。"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx

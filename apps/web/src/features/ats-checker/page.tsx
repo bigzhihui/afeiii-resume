@@ -16,7 +16,7 @@ export function AtsCheckerPage({ signedIn, importPending }: AtsCheckerPageProps)
 		<main id="main-content" className="min-h-svh bg-bg pt-20">
 			<AtsChecker signedIn={signedIn} importPending={importPending} />
 			{i18n.locale === "zh-CN" && <CheckGuide />}
-			<footer className="mx-auto max-w-4xl pb-12">
+			<footer className="mx-auto max-w-4xl pb-[calc(5rem+env(safe-area-inset-bottom))]">
 				<SiteNavigation path="/ats-checker" />
 			</footer>
 		</main>

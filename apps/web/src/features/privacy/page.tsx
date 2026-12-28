@@ -11,7 +11,7 @@ export function PrivacyPage() {
 						<Trans id="privacy.title">Privacy Policy</Trans>
 					</h1>
 					<p className="text-sm text-ink-3">
-						<Trans id="privacy.updated20261227">Updated December 27, 2026</Trans>
+						<Trans id="privacy.updated20261228">Updated December 28, 2026</Trans>
 					</p>
 					<p>
 						<Trans id="privacy.overview">
@@ -121,10 +121,10 @@ export function PrivacyPage() {
 					</p>
 					<p>
 						<Trans id="privacy.stats">
-							Anonymous usage statistics are off by default. The feedback panel lets you opt in or out for this browser.
-							Events contain site, tool, operation ID and stage. We count guide clicks, local ATS checks on your own
-							files, export results and download requests. We exclude scores, file names, resume text and job
-							descriptions.
+							Manage anonymous usage statistics in 隐私偏好 (Privacy settings) or 反馈问题 (Report an issue). Your
+							choice applies to this browser on this site. Events contain site, tool, operation ID and stage. We count
+							guide clicks, local ATS checks on your own files, export results and download requests. We exclude scores,
+							file names, resume text and job descriptions.
 						</Trans>
 					</p>
 				</section>
@@ -136,8 +136,8 @@ export function PrivacyPage() {
 						<Trans id="privacy.analyticsBody">
 							Cloudflare Web Analytics loads only if you opt in. It measures visits and performance on the homepage, ATS
 							checker and privacy notice without analytics cookies. Account, editor and public resume pages do not load
-							it directly. The feedback panel has one switch for analytics and usage statistics. Both are off by default
-							and stay off under DNT or GPC. You can withdraw consent at any time.
+							it directly. Both panels share one switch for analytics and usage statistics. Both are off by default and
+							stay off under DNT or GPC. You can withdraw consent at any time.
 						</Trans>
 					</p>
 					<p>
