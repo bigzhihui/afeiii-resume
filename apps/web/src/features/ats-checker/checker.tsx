@@ -277,18 +277,22 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 				</span>
 				{i18n.locale === "zh-CN" ? (
 					<div className="mt-1.5 flex flex-wrap justify-center gap-2">
-						<Button onClick={() => void sample({ url: "/templates/pdf/ats-zh-text.pdf", name: "文字版示例.pdf" })}>
+						<Button
+							disabled={typeof window === "undefined"}
+							onClick={() => void sample({ url: "/templates/pdf/ats-zh-text.pdf", name: "文字版示例.pdf" })}
+						>
 							检测文字版示例
 						</Button>
 						<Button
 							variant="secondary"
+							disabled={typeof window === "undefined"}
 							onClick={() => void sample({ url: "/templates/pdf/ats-zh-image.pdf", name: "图片版示例.pdf" })}
 						>
 							检测图片版示例
 						</Button>
 					</div>
 				) : (
-					<Button className="mt-1.5" onClick={() => void sample()}>
+					<Button className="mt-1.5" disabled={typeof window === "undefined"} onClick={() => void sample()}>
 						<Trans>Check a sample file</Trans>
 					</Button>
 				)}

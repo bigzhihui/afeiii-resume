@@ -16,7 +16,7 @@ import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, HeadContent, Outlet, useRouterState } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { domMax, LazyMotion, MotionConfig } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Toaster } from "@reactive-resume/ui/components/toast";
 import { TooltipProvider } from "@reactive-resume/ui/components/tooltip";
 import { isRTL } from "@reactive-resume/utils/locale";
@@ -41,6 +41,10 @@ type RouterContext = {
 
 const iconContextValue: IconProps = { size: 16, weight: "regular" };
 
+// Keep the initial head until the route renders, including when the app shell loads its route asynchronously.
+const initialTitle = globalThis.document?.head.querySelector("title");
+const initialDescription = globalThis.document?.head.querySelector('meta[name="description"]');
+
 export const Route = createRootRouteWithContext<RouterContext>()({
 	component: RootComponent,
 	// MarketingHead owns social cards, structured data and language links on public pages.
@@ -54,6 +58,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootComponent() {
 	const { theme, locale, queryClient, session } = Route.useRouteContext();
 	const dir = isRTL(locale) ? "rtl" : "ltr";
+
+	// HeadContent has committed its replacements. Leave any reused node in place.
+	useLayoutEffect(() => {
+		if (document.head.querySelectorAll("title").length > 1) initialTitle?.remove();
+		if (document.head.querySelectorAll('meta[name="description"]').length > 1) initialDescription?.remove();
+	}, []);
 
 	// WebMCP: browser agents can list and open the signed-in user's documents from any page.
 	useDocumentWebMcpTools(session !== null);

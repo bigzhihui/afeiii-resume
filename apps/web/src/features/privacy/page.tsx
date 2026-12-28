@@ -11,7 +11,7 @@ export function PrivacyPage() {
 						<Trans id="privacy.title">Privacy Policy</Trans>
 					</h1>
 					<p className="text-sm text-ink-3">
-						<Trans id="privacy.updated20261223">Updated December 23, 2026</Trans>
+						<Trans id="privacy.updated20261227">Updated December 27, 2026</Trans>
 					</p>
 					<p>
 						<Trans id="privacy.overview">
@@ -134,9 +134,10 @@ export function PrivacyPage() {
 					</h2>
 					<p>
 						<Trans id="privacy.analyticsBody">
-							Cloudflare Web Analytics measures visits and performance on the homepage, ATS checker and privacy notice
-							without analytics cookies. The site does not load this script directly on account, editor or public resume
-							pages. This is separate from optional usage statistics.
+							Cloudflare Web Analytics loads only if you opt in. It measures visits and performance on the homepage, ATS
+							checker and privacy notice without analytics cookies. Account, editor and public resume pages do not load
+							it directly. The feedback panel has one switch for analytics and usage statistics. Both are off by default
+							and stay off under DNT or GPC. You can withdraw consent at any time.
 						</Trans>
 					</p>
 					<p>

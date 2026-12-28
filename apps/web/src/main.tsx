@@ -23,8 +23,6 @@ if (document.head.querySelector('script[type="application/ld+json"]')) {
 		)
 		.forEach((element) => element.remove());
 }
-document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"]').forEach((element) => {
-	element.remove();
-});
+document.head.querySelector('meta[name="robots"]')?.remove();
 
 ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);

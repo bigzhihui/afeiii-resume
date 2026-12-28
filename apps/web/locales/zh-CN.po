@@ -13503,8 +13503,8 @@ msgstr "隐私说明"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
-msgid "privacy.updated20261223"
-msgstr "更新于 2026 年 12 月 23 日"
+msgid "privacy.updated20261227"
+msgstr "更新于 2026 年 12 月 27 日"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
@@ -13575,7 +13575,7 @@ msgstr "公开页面访问统计"
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
 msgid "privacy.analyticsBody"
-msgstr "首页、ATS 检查器和隐私说明页使用 Cloudflare Web Analytics 了解访问量和加载性能，不使用统计 Cookie。账号页、编辑器和公开简历页不直接加载这段脚本。页面访问统计与反馈面板中的匿名操作统计分开运行。"
+msgstr "同意本站统计后，首页、ATS 检查器和隐私说明页才会加载 Cloudflare Web Analytics，了解访问量和加载性能，不使用统计 Cookie。账号页、编辑器和公开简历页不直接加载这段脚本。访问统计与匿名操作统计共用反馈面板中的一个开关，默认关闭，可随时撤回。启用 DNT 或 GPC 时两种统计均关闭。"
 
 #. js-lingui-explicit-id
 #: src/features/privacy/page.tsx
